@@ -1,0 +1,86 @@
+<mujoco model="lunar_cargo_rover">
+  <compiler angle="degree"/>
+  <option timestep="0.002" gravity="0 0 -1.62" integrator="implicitfast"/>
+  <asset>
+    <texture name="lunar_ground" type="2d" builtin="checker" width="128" height="128"
+             rgb1="0.29 0.28 0.27" rgb2="0.32 0.31 0.30"/>
+    <material name="regolith" texture="lunar_ground" texrepeat="8 8"/>
+  </asset>
+  <worldbody>
+    <include file="../environments/flat.xml"/>
+    <body name="rover" pos="0 0 0.34">
+      <freejoint name="rover_pose"/>
+      <geom type="box" size="0.72 0.37 0.11" mass="28" rgba="0.64 0.5 0.22 1"/>
+      <include file="../sensors/mounts.xml"/>
+      <body name="tire_left_front" pos="0.55 0.47 -0.13">
+        <joint name="wheel_left_front" axis="0 1 0" damping="0.1"/>
+        <geom type="cylinder" size="0.21 0.08" euler="90 0 0" mass="2"
+              friction="1.2 0.005 0.0001" rgba="0.18 0.18 0.19 1"/>
+      </body>
+      <body name="tire_left_middle" pos="0 0.47 -0.13">
+        <joint name="wheel_left_middle" axis="0 1 0" damping="0.1"/>
+        <geom type="cylinder" size="0.21 0.08" euler="90 0 0" mass="2"
+              friction="1.2 0.005 0.0001" rgba="0.18 0.18 0.19 1"/>
+      </body>
+      <body name="tire_left_rear" pos="-0.55 0.47 -0.13">
+        <joint name="wheel_left_rear" axis="0 1 0" damping="0.1"/>
+        <geom type="cylinder" size="0.21 0.08" euler="90 0 0" mass="2"
+              friction="1.2 0.005 0.0001" rgba="0.18 0.18 0.19 1"/>
+      </body>
+      <body name="tire_right_front" pos="0.55 -0.47 -0.13">
+        <joint name="wheel_right_front" axis="0 1 0" damping="0.1"/>
+        <geom type="cylinder" size="0.21 0.08" euler="90 0 0" mass="2"
+              friction="1.2 0.005 0.0001" rgba="0.18 0.18 0.19 1"/>
+      </body>
+      <body name="tire_right_middle" pos="0 -0.47 -0.13">
+        <joint name="wheel_right_middle" axis="0 1 0" damping="0.1"/>
+        <geom type="cylinder" size="0.21 0.08" euler="90 0 0" mass="2"
+              friction="1.2 0.005 0.0001" rgba="0.18 0.18 0.19 1"/>
+      </body>
+      <body name="tire_right_rear" pos="-0.55 -0.47 -0.13">
+        <joint name="wheel_right_rear" axis="0 1 0" damping="0.1"/>
+        <geom type="cylinder" size="0.21 0.08" euler="90 0 0" mass="2"
+              friction="1.2 0.005 0.0001" rgba="0.18 0.18 0.19 1"/>
+      </body>
+    </body>
+    <body name="cargo" pos="0 0 0.80">
+      <freejoint name="cargo_pose"/>
+      <geom type="cylinder" size="0.34 0.38" euler="0 90 0" mass="18" rgba="0.76 0.79 0.82 1"/>
+      <body pos="0.48 0.66 0">
+        <joint name="leg_front_left" type="slide" axis="0 0 -1" range="0 0.9" damping="5"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.15" size="0.035" mass="0.8"
+              rgba="0.32 0.37 0.42 1"/>
+      </body>
+      <body pos="0.48 -0.66 0">
+        <joint name="leg_front_right" type="slide" axis="0 0 -1" range="0 0.9" damping="5"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.15" size="0.035" mass="0.8"
+              rgba="0.32 0.37 0.42 1"/>
+      </body>
+      <body pos="-0.48 0.66 0">
+        <joint name="leg_rear_left" type="slide" axis="0 0 -1" range="0 0.9" damping="5"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.15" size="0.035" mass="0.8"
+              rgba="0.32 0.37 0.42 1"/>
+      </body>
+      <body pos="-0.48 -0.66 0">
+        <joint name="leg_rear_right" type="slide" axis="0 0 -1" range="0 0.9" damping="5"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.15" size="0.035" mass="0.8"
+              rgba="0.32 0.37 0.42 1"/>
+      </body>
+    </body>
+  </worldbody>
+  <equality>
+    <weld name="cargo_lock" body1="rover" body2="cargo"/>
+  </equality>
+  <actuator>
+    <velocity name="drive_left_front" joint="wheel_left_front" kv="2" forcerange="-5 5"/>
+    <velocity name="drive_left_middle" joint="wheel_left_middle" kv="2" forcerange="-5 5"/>
+    <velocity name="drive_left_rear" joint="wheel_left_rear" kv="2" forcerange="-5 5"/>
+    <velocity name="drive_right_front" joint="wheel_right_front" kv="2" forcerange="-5 5"/>
+    <velocity name="drive_right_middle" joint="wheel_right_middle" kv="2" forcerange="-5 5"/>
+    <velocity name="drive_right_rear" joint="wheel_right_rear" kv="2" forcerange="-5 5"/>
+    <position name="extend_front_left" joint="leg_front_left" kp="250" ctrlrange="0 0.9"/>
+    <position name="extend_front_right" joint="leg_front_right" kp="250" ctrlrange="0 0.9"/>
+    <position name="extend_rear_left" joint="leg_rear_left" kp="250" ctrlrange="0 0.9"/>
+    <position name="extend_rear_right" joint="leg_rear_right" kp="250" ctrlrange="0 0.9"/>
+  </actuator>
+</mujoco>

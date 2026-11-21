@@ -1,0 +1,7 @@
+<mujocoinclude>
+  <site name="lidar_front_top" pos="0.44 0 0.3" size="0.025" euler="0 90 0" rgba="0.1 0.8 0.9 1"/>
+  <site name="lidar_front_down" pos="0.56 0 0.26" size="0.025" euler="0 120 0" rgba="0.1 0.8 0.9 1"/>
+  <site name="lidar_rear" pos="-0.75 0 0.1" size="0.025" euler="0 -90 0" rgba="0.1 0.8 0.9 1"/>
+  <camera name="camera_front" pos="0.68 0 0.24" xyaxes="0 -1 0 0 0 1" fovy="55"/>
+  <camera name="camera_rear" pos="-0.75 0 0.12" xyaxes="0 1 0 0 0 1" fovy="55"/>
+</mujocoinclude>
