@@ -28,6 +28,17 @@ python -m scripts.run_bypass --viewer
 
 窗口中的青色线是已保存的实跑基准，绿色圆点是起点，橙色圆点是停车点。轨迹记录的是地图坐标系中的 `control_origin`，CSV 包含仿真时间、平面位置和航向。今后的运行可用 `--record outputs/next_run.csv` 单独记录，基准文件位于 `simulation/data/lunar_bypass_baseline.csv`。
 
+## 示教与受扰复驶
+
+```sh
+python -m scripts.run_bypass --teach-dir outputs/lunar_teach
+python -m scripts.run_replay --teach-dir outputs/lunar_teach --shift-y 0.30 --out outputs/replay_plus_030 --viewer
+```
+
+示教目录保存实跑轨迹、雷达点云地图与名义起点。复驶使用实时 LiDAR、IMU、轮速与转向编码器定位。正 `--shift-y` 表示车辆朝世界 +Y 平移，初始车头沿 +X 时是向左偏移。查看器中青色是示教线，橙色是本次复驶实线。
+
+去掉 `--viewer` 可无界面验收。每次运行用新目录保存 `replay.csv` 和 `summary.json`，可比较真实与估计位姿、回轨时间、停车误差及雷达接受状态。仿真真值用于示教和复驶验收，复驶指令由估计位姿生成。
+
 修改机械模型、传感器安装位或岩石布局后，在仓库根目录重新生成月面场景：
 
 ```sh

@@ -3,6 +3,7 @@
 import argparse
 from contextlib import nullcontext
 import csv
+import json
 import math
 from pathlib import Path
 import time
@@ -13,7 +14,7 @@ import numpy as np
 
 from controllers.ackermann import AckermannConverter
 from controllers.kinematics import wrap_to_pi
-from simulation.scene import load_scene
+from simulation.scene import load_scene, lunar_scene_id
 
 
 GOAL_X = 24.0
@@ -30,6 +31,16 @@ def track_sample(data, control) -> tuple[float, float, float, float]:
     return data.time, x, y, math.atan2(control.xmat[3], control.xmat[0])
 
 
+def draw_segment(scene, start, end, color, width=0.045) -> None:
+    if np.linalg.norm(end - start) < 0.001:
+        return
+    geom = scene.geoms[scene.ngeom]
+    mujoco.mjv_initGeom(geom, mujoco.mjtGeom.mjGEOM_CAPSULE,
+                        np.zeros(3), np.zeros(3), np.eye(3).ravel(), np.array(color))
+    mujoco.mjv_connector(geom, mujoco.mjtGeom.mjGEOM_CAPSULE, width, start, end)
+    scene.ngeom += 1
+
+
 def draw_baseline(scene, path: Path) -> None:
     """Draw the saved control-point trajectory as viewer-only geometry."""
     with path.open(newline="", encoding="utf-8") as file:
@@ -40,14 +51,7 @@ def draw_baseline(scene, path: Path) -> None:
 
     scene.ngeom = 0
     for start, end in zip(points, points[1:]):
-        if np.linalg.norm(end - start) < 0.001:
-            continue
-        geom = scene.geoms[scene.ngeom]
-        mujoco.mjv_initGeom(geom, mujoco.mjtGeom.mjGEOM_CAPSULE,
-                            np.zeros(3), np.zeros(3), np.eye(3).ravel(),
-                            np.array([0.12, 0.85, 1.0, 1.0]))
-        mujoco.mjv_connector(geom, mujoco.mjtGeom.mjGEOM_CAPSULE, 0.045, start, end)
-        scene.ngeom += 1
+        draw_segment(scene, start, end, [0.12, 0.85, 1.0, 1.0])
 
     for point, color in ((points[0], [0.20, 1.0, 0.45, 1.0]),
                          (points[-1], [1.0, 0.64, 0.12, 1.0])):
@@ -66,13 +70,23 @@ def reference(x: float, start_y: float) -> tuple[float, float, float]:
     return y, math.atan(slope), second / (1.0 + slope**2)**1.5
 
 
+def write_track(path, samples) -> None:
+    with path.open("x", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file, lineterminator="\n")
+        writer.writerow(TRACK_COLUMNS)
+        writer.writerows([f"{value:.6f}" for value in sample] for sample in samples)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--viewer", action="store_true", help="Watch the rover drive in real time")
     parser.add_argument("--record", type=Path, help="Save a completed run to a new trajectory CSV")
+    parser.add_argument("--teach-dir", type=Path, help="Save the taught trajectory and LiDAR map")
     args = parser.parse_args()
     if args.record and args.record.exists():
         parser.error(f"轨迹文件已存在：{args.record}")
+    if args.teach_dir and args.teach_dir.exists():
+        parser.error(f"示教目录已存在：{args.teach_dir}")
     model, data = load_scene("lunar")
     rover = data.body("rover")
     control = data.site("control_origin")
@@ -87,7 +101,16 @@ def main() -> None:
     steps = round(CONTROL_DT / model.opt.timestep)
     passed_obstacle = False
     stop_time = None
-    samples = [track_sample(data, control)] if args.record else []
+    samples = [track_sample(data, control)] if args.record or args.teach_dir else []
+    if args.teach_dir:
+        from sensors.lidar import PlanarLidar
+        from sensors.mapping import PointCloudMapper
+        from sensors.readings import RoverSensors
+
+        suite = RoverSensors(model)
+        lidar = PlanarLidar(model, suite.lidar_site)
+        mapper = PointCloudMapper(suite.lidar_in_base)
+        mapper.add_scan(lidar.scan(data), samples[0][1:])
 
     with viewer.launch_passive(model, data) if args.viewer else nullcontext() as window:
         if window:
@@ -121,6 +144,8 @@ def main() -> None:
                 mujoco.mj_forward(model, data)
             if samples and data.time - samples[-1][0] >= 0.1 - 1e-8:
                 samples.append(track_sample(data, control))
+                if args.teach_dir:
+                    mapper.add_scan(lidar.scan(data), samples[-1][1:])
             for contact in data.contact.geom:
                 if rock_geoms.intersection(contact):
                     raise RuntimeError(f"车辆碰到岩石，X={rover.xpos[0]:.2f} m。")
@@ -142,14 +167,26 @@ def main() -> None:
                 or math.hypot(vx, vy) > 0.02):
             raise RuntimeError(f"绕行未达到目标，停车位姿为 ({x:.2f}, {y:.2f}, {yaw_deg:.2f}°)。")
         print(f"从右侧绕过岩石，未碰撞。停车 X={x:.2f} m，Y={y:.2f} m，航向 {yaw_deg:.2f}°。")
-        if args.record:
+        if samples:
             if data.time > samples[-1][0]:
                 samples.append(track_sample(data, control))
+        if args.teach_dir:
+            if len(mapper.get_map()) < 10:
+                raise RuntimeError("示教地图缺少足够的雷达回波。")
+            args.teach_dir.mkdir(parents=True)
+            write_track(args.teach_dir / "trajectory.csv", samples)
+            mapper.save(args.teach_dir / "reference_map.npy")
+            metadata = {
+                "scene_id": lunar_scene_id(),
+                "initial_pose": samples[0][1:],
+                "goal_pose": samples[-1][1:],
+                "turn_start_x_m": TURN_START_X,
+            }
+            (args.teach_dir / "metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+            print(f"已保存示教轨迹与雷达地图：{args.teach_dir}")
+        if args.record:
             args.record.parent.mkdir(parents=True, exist_ok=True)
-            with args.record.open("x", newline="", encoding="utf-8") as file:
-                writer = csv.writer(file, lineterminator="\n")
-                writer.writerow(TRACK_COLUMNS)
-                writer.writerows([f"{value:.6f}" for value in sample] for sample in samples)
+            write_track(args.record, samples)
             print(f"已保存轨迹：{args.record}")
         while window and window.is_running():
             window.sync()

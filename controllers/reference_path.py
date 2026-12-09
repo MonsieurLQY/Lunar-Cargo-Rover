@@ -14,7 +14,10 @@ import math
 
 import numpy as np
 
-from kinematics import wrap_to_pi
+if __package__:
+    from .kinematics import wrap_to_pi
+else:
+    from kinematics import wrap_to_pi
 
 
 class ReferencePath:
