@@ -30,6 +30,7 @@ import argparse
 import json
 import math
 import os
+import random
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -115,36 +116,198 @@ def build_asset_children(asset: ET.Element, layout: dict) -> None:
             "scale": f"{r['sx']} {r['sy']} {r['sz']}"})
 
 
+def horizon_z(x: float, y: float, width: float, length: float) -> float:
+    """Return the visual surface elevation at (x, y); flat 2 mm inside the test box."""
+    hills = (
+        (-40.0, 32.0, 3.2, 26.0), (12.0, 58.0, 5.2, 26.0),
+        (56.0, 36.0, 4.8, 24.0), (68.0, -12.0, 4.4, 25.0),
+        (28.0, -44.0, 4.6, 24.0), (-28.0, -30.0, 3.2, 22.0),
+    )
+    craters = ((-20.0, 22.0, 9.5), (38.0, 40.0, 10.0), (11.0, -24.0, 10.5))
+    outside = max(0.0, -x, x - width, -y, y - length)
+    t = min(1.0, max(0.0, (outside - 3.0) / 24.0))
+    taper = t * t * (3.0 - 2.0 * t)
+    if taper <= 0.0:
+        return 0.002
+    # Keep lunar mare slopes gentle (< 6 deg) so 13 deg grazing light has zero self-shadow striping.
+    relief = 0.34 * math.sin(0.075 * x + 0.04 * y) + 0.28 * math.sin(0.085 * y - 0.035 * x)
+    for cx, cy, height, spread in hills:
+        relief += height * math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2.0 * spread ** 2))
+    for cx, cy, radius in craters:
+        radial = math.hypot(x - cx, y - cy) / radius
+        relief += 0.28 * math.exp(-((radial - 1.0) / 0.38) ** 2) - 0.55 * math.exp(-(radial / 0.78) ** 2)
+    return 0.002 + taper * relief
+
+
+def scatter_pebbles(layout: dict, rng: random.Random):
+    """Place natural visual rock-fragment clusters around boulders, shoulders, and outer fringe."""
+    width, length = layout["scene"]["size_m"]
+    rocks = layout["rocks"]
+
+    # Each cluster: (cx, cy, spread_major, spread_minor, axis_rad, count, r_min, r_max)
+    clusters = []
+
+    # 1. Irregular shoulder gravel patches along north and south edges of the driving lane.
+    shoulder_specs = [
+        (4.8, 12.2, 1.05, 0.55, 22, 0.035, 0.13),
+        (8.4, 5.45, 0.95, 0.50, 20, 0.035, 0.12),
+        (11.6, 12.15, 1.10, 0.55, 22, 0.035, 0.14),
+        (14.6, 12.55, 0.95, 0.48, 18, 0.035, 0.12),
+        (17.8, 5.55, 1.05, 0.55, 22, 0.035, 0.13),
+        (21.8, 12.45, 1.15, 0.60, 24, 0.035, 0.14),
+        (24.9, 5.35, 0.90, 0.50, 18, 0.035, 0.12),
+        (6.4, 13.6, 1.20, 0.65, 16, 0.04, 0.15),
+        (19.5, 13.4, 1.10, 0.60, 16, 0.04, 0.14),
+        (13.2, 4.3, 1.00, 0.55, 16, 0.04, 0.14),
+    ]
+    for cx, cy, smaj, smin, count, rmin, rmax in shoulder_specs:
+        clusters.append((cx, cy, smaj, smin, rng.uniform(0.0, math.tau), count, rmin, rmax))
+
+    # 2. Asymmetric talus aprons around large boulders (2-3 directional lobes) and some medium rocks.
+    for rock in rocks:
+        if rock["kind"] == "large":
+            if rock["id"] == "R45":
+                # Keep central obstacle's apron strictly on its north/east side away from bypass lane.
+                lobe_angles = (math.radians(78.0), math.radians(118.0))
+            else:
+                base_angle = rng.uniform(0.0, math.tau)
+                lobe_angles = (
+                    base_angle,
+                    base_angle + rng.uniform(1.1, 2.3),
+                    base_angle + rng.uniform(3.4, 4.8),
+                )
+            for idx, angle in enumerate(lobe_angles):
+                reach = rock["radius"] * rng.uniform(0.82, 1.18)
+                cx = rock["x"] + reach * math.cos(angle)
+                cy = rock["y"] + reach * math.sin(angle)
+                smaj = max(0.45, rock["radius"] * rng.uniform(0.45, 0.72))
+                smin = smaj * rng.uniform(0.45, 0.75)
+                count = rng.randint(10, 18) if idx < 2 else rng.randint(6, 12)
+                clusters.append((cx, cy, smaj, smin, angle + rng.uniform(-0.4, 0.4), count, 0.035, 0.175))
+        elif rock["kind"] == "medium" and rng.random() < 0.55:
+            angle = rng.uniform(0.0, math.tau)
+            reach = rock["radius"] * rng.uniform(0.85, 1.25)
+            cx = rock["x"] + reach * math.cos(angle)
+            cy = rock["y"] + reach * math.sin(angle)
+            clusters.append((cx, cy, 0.55, 0.35, angle, rng.randint(6, 11), 0.03, 0.11))
+
+    # 3. Sparse outer-fringe clusters so the rock field blends naturally into the lunar plain.
+    outer_specs = [
+        (-4.5, 15.5, 2.2, 1.2, 14, 0.05, 0.22),
+        (-3.0, 3.0, 2.0, 1.1, 14, 0.05, 0.20),
+        (8.5, 22.0, 2.4, 1.3, 16, 0.05, 0.24),
+        (22.5, 21.8, 2.2, 1.2, 15, 0.05, 0.22),
+        (33.5, 15.0, 2.1, 1.2, 14, 0.05, 0.21),
+        (34.0, 4.5, 2.0, 1.1, 14, 0.05, 0.20),
+        (14.5, -2.5, 2.3, 1.2, 15, 0.05, 0.22),
+        (26.5, -2.0, 2.0, 1.1, 13, 0.05, 0.19),
+    ]
+    for cx, cy, smaj, smin, count, rmin, rmax in outer_specs:
+        clusters.append((cx, cy, smaj, smin, rng.uniform(0.0, math.tau), count, rmin, rmax))
+
+    placed = []
+    for cx, cy, smaj, smin, axis, count, rmin, rmax in clusters:
+        ca, sa = math.cos(axis), math.sin(axis)
+        for _ in range(count):
+            du = rng.gauss(0.0, smaj * 0.62)
+            dv = rng.gauss(0.0, smin * 0.62)
+            x = cx + du * ca - dv * sa
+            y = cy + du * sa + dv * ca
+            # Power-law bias: many fine chips, fewer larger angular fragments; smaller at cluster fringe.
+            dist_norm = math.hypot(du / max(smaj, 0.1), dv / max(smin, 0.1))
+            size_t = (rng.random() ** 2.1) / (1.0 + 0.35 * dist_norm)
+            radius = rmin + (rmax - rmin) * size_t
+            if not (-10.0 < x < width + 10.0 and -8.0 < y < length + 8.0):
+                continue
+            # Keep fragments off the teaching lane, disturbed start, bypass corridor, and unloading pad.
+            if x + radius > 1.2 and x - radius < 28.2 and y + radius > 6.0 and y - radius < 11.45:
+                continue
+            # Avoid burying pebbles deep inside existing boulder cores.
+            if any(math.hypot(x - rk["x"], y - rk["y"]) < 0.72 * rk["radius"] for rk in rocks):
+                continue
+            if any(math.hypot(x - px, y - py) < 0.85 * (radius + pr) for px, py, pr in placed):
+                continue
+            placed.append((x, y, radius))
+    return placed
+
+
+def pebble_mesh(x: float, y: float, z0: float, radius: float, rng: random.Random):
+    """Model a slightly buried, angular lunar rock chip with unshared vertices for crisp facets."""
+    sides = rng.choice((5, 6, 7))
+    yaw = rng.uniform(0.0, math.tau)
+    cy, sy = math.cos(yaw), math.sin(yaw)
+    aspect_y = rng.uniform(0.55, 0.92)
+    height = radius * rng.uniform(0.45, 0.92)
+    profile = [rng.uniform(0.70, 1.25) for _ in range(sides)]
+    tilt_x = rng.uniform(-0.18, 0.18)
+    tilt_y = rng.uniform(-0.18, 0.18)
+
+    def to_world(lx: float, ly: float, lz: float) -> tuple[float, float, float]:
+        ly_scaled = ly * aspect_y
+        wx = x + lx * cy - ly_scaled * sy
+        wy = y + lx * sy + ly_scaled * cy
+        wz = z0 + lz + tilt_x * lx + tilt_y * ly_scaled
+        return (wx, wy, wz)
+
+    rings = []
+    bury = -max(0.015, 0.22 * radius)
+    for scale, z_base in ((0.82, bury), (1.0, height * 0.38), (0.56, height * 0.82)):
+        ring = []
+        for side, rough in enumerate(profile):
+            angle = math.tau * side / sides + rng.uniform(-0.12, 0.12)
+            r = radius * scale * rough
+            ring.append(to_world(r * math.cos(angle), r * math.sin(angle), z_base * rng.uniform(0.82, 1.15)))
+        rings.append(ring)
+    apex = to_world(rng.uniform(-0.22, 0.22) * radius, rng.uniform(-0.22, 0.22) * radius, height)
+
+    # Emit unshared vertices per triangle so smoothnormal="true" on lunar_horizon_mesh
+    # keeps the ground smooth while giving each pebble crisp angular rock facets.
+    triangles = []
+    for i in range(sides):
+        j = (i + 1) % sides
+        for r_idx in (0, 1):
+            a, b = rings[r_idx][i], rings[r_idx][j]
+            c, d = rings[r_idx + 1][i], rings[r_idx + 1][j]
+            triangles.append((a, b, c))
+            triangles.append((b, d, c))
+        triangles.append((rings[2][i], rings[2][j], apex))
+    return triangles
+
+
 def write_horizon_mesh(layout: dict) -> None:
     """Emit a continuous visual surface with a flat floor and a distant horizon."""
     width, length = layout["scene"]["size_m"]
-    spacing = 2.5
+    spacing = 1.5
     margin = 65.0
     columns = math.ceil((width + 2 * margin) / spacing) + 1
     rows = math.ceil((length + 2 * margin) / spacing) + 1
-    hills = [
-        (-33.0, 27.0, 6.0, 15.0), (12.0, 52.0, 8.0, 17.0),
-        (54.0, 34.0, 7.5, 14.0), (67.0, -10.0, 5.5, 18.0),
-        (28.0, -40.0, 6.5, 13.0), (-22.0, -26.0, 4.0, 12.0),
-    ]
-    craters = [(-14.0, 17.0, 6.0), (36.0, 38.0, 7.5), (11.0, -22.0, 8.0)]
     vertices, uv = [], []
     for row in range(rows):
         y = row * spacing - margin
         for column in range(columns):
             x = column * spacing - margin
-            outside = max(0.0, -x, x - width, -y, y - length)
-            t = min(1.0, max(0.0, (outside - 3.0) / 18.0))
-            taper = t * t * (3.0 - 2.0 * t)
-            relief = 0.9 * math.sin(0.19 * x + 0.10 * y) + 0.65 * math.sin(0.24 * y - 0.07 * x)
-            for cx, cy, height, spread in hills:
-                relief += height * math.exp(-((x - cx)**2 + (y - cy)**2) / (2 * spread**2))
-            for cx, cy, radius in craters:
-                radial = math.hypot(x - cx, y - cy) / radius
-                relief += 0.70 * math.exp(-((radial - 1.0) / 0.30)**2) - 1.65 * math.exp(-(radial / 0.66)**2)
-            # A 2 mm offset avoids depth fighting with the physical plane.
-            vertices.append(f"v {x:.3f} {y:.3f} {0.002 + taper * relief:.4f}")
+            z = horizon_z(x, y, width, length)
+            vertices.append(f"v {x:.3f} {y:.3f} {z:.4f}")
             uv.append(f"vt {x * 8 / width:.5f} {y * 6 / length:.5f}")
+
+    rng = random.Random(211)
+    chip_faces = []
+    for x, y, radius in scatter_pebbles(layout, rng):
+        z0 = horizon_z(x, y, width, length)
+        triangles = pebble_mesh(x, y, z0, radius, rng)
+        uv_off_u = rng.uniform(0.0, 1.0)
+        uv_off_v = rng.uniform(0.0, 1.0)
+        uv_scale = 0.65 / max(radius, 0.05)
+        for tri in triangles:
+            first = len(vertices) + 1
+            for px, py, pz in tri:
+                vertices.append(f"v {px:.4f} {py:.4f} {pz:.4f}")
+                # Project using world-relative micro-UVs so pebbles carry gritty regolith grain.
+                u = uv_off_u + ((px - x) + 0.5 * (pz - z0)) * uv_scale * 0.25
+                v = uv_off_v + ((py - y) + 0.5 * (pz - z0)) * uv_scale * 0.25
+                uv.append(f"vt {u:.5f} {v:.5f}")
+            chip_faces.append((first, first + 1, first + 2))
+
     with open(os.path.join(ENV, HORIZON_ASSET), "w", encoding="ascii") as output:
         output.write("# Visual lunar ground. Generated by build_scene_xml.py.\n")
         output.write("\n".join(vertices + uv) + "\n")
@@ -153,6 +316,8 @@ def write_horizon_mesh(layout: dict) -> None:
                 a = row * columns + column + 1
                 b, c, d = a + 1, a + columns, a + columns + 1
                 output.write(f"f {a}/{a} {b}/{b} {c}/{c}\nf {b}/{b} {d}/{d} {c}/{c}\n")
+        for a, b, c in chip_faces:
+            output.write(f"f {a}/{a} {b}/{b} {c}/{c}\n")
 
 
 def add_horizon(root: ET.Element, layout: dict) -> None:
