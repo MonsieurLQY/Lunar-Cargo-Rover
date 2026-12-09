@@ -1,0 +1,30 @@
+{
+  "lunar_gravel_01": {
+    "asset_id": "Gravel043",
+    "title": "Gravel 043",
+    "page_url": "https://ambientcg.com/a/Gravel043",
+    "license": "CC0 1.0 (ambientCG)",
+    "tile_cm": 160,
+    "file": "environments/assets/textures/lunar_gravel_01_diff_1k.jpg",
+    "px": [
+      1024,
+      1024
+    ],
+    "bytes": 394261,
+    "download_url": "https://ambientcg.com/get?file=Gravel043_1K-JPG.zip"
+  },
+  "lunar_gravel_02": {
+    "asset_id": "Gravel026",
+    "title": "Gravel 026",
+    "page_url": "https://ambientcg.com/a/Gravel026",
+    "license": "CC0 1.0 (ambientCG)",
+    "tile_cm": 150,
+    "file": "environments/assets/textures/lunar_gravel_02_diff_1k.jpg",
+    "px": [
+      1024,
+      1024
+    ],
+    "bytes": 402026,
+    "download_url": "https://ambientcg.com/get?file=Gravel026_1K-JPG.zip"
+  }
+}

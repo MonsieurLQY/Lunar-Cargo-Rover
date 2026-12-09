@@ -1,0 +1,149 @@
+{
+  "rock_01": {
+    "vertices": 10505,
+    "triangles": 18668,
+    "bbox_min_m": [
+      -0.1053,
+      -0.0498,
+      -0.0725
+    ],
+    "bbox_max_m": [
+      0.107,
+      0.0619,
+      0.0027
+    ],
+    "size_m": [
+      0.2123,
+      0.1117,
+      0.0753
+    ],
+    "obj": "environments/assets/meshes/rock_01.obj",
+    "obj_bytes": 1797800
+  },
+  "rock_02": {
+    "vertices": 1847,
+    "triangles": 3304,
+    "bbox_min_m": [
+      -0.1247,
+      -0.1251,
+      -0.1959
+    ],
+    "bbox_max_m": [
+      0.1218,
+      0.1262,
+      0.0061
+    ],
+    "size_m": [
+      0.2465,
+      0.2513,
+      0.2019
+    ],
+    "obj": "environments/assets/meshes/rock_02.obj",
+    "obj_bytes": 300490
+  },
+  "rock_03": {
+    "vertices": 3046,
+    "triangles": 5598,
+    "bbox_min_m": [
+      -0.0534,
+      -0.045,
+      -0.0565
+    ],
+    "bbox_max_m": [
+      0.0587,
+      0.0411,
+      0.0016
+    ],
+    "size_m": [
+      0.112,
+      0.0861,
+      0.0582
+    ],
+    "obj": "environments/assets/meshes/rock_03.obj",
+    "obj_bytes": 513709
+  },
+  "rock_04": {
+    "vertices": 4067,
+    "triangles": 7636,
+    "bbox_min_m": [
+      -0.0521,
+      -0.087,
+      -0.0497
+    ],
+    "bbox_max_m": [
+      0.0677,
+      0.0868,
+      0.0041
+    ],
+    "size_m": [
+      0.1198,
+      0.1738,
+      0.0538
+    ],
+    "obj": "environments/assets/meshes/rock_04.obj",
+    "obj_bytes": 698338
+  },
+  "rock_05": {
+    "vertices": 5246,
+    "triangles": 9850,
+    "bbox_min_m": [
+      -0.037,
+      -0.0405,
+      -0.0718
+    ],
+    "bbox_max_m": [
+      0.0347,
+      0.0406,
+      0.0016
+    ],
+    "size_m": [
+      0.0717,
+      0.0811,
+      0.0734
+    ],
+    "obj": "environments/assets/meshes/rock_05.obj",
+    "obj_bytes": 907812
+  },
+  "rock_06": {
+    "vertices": 3861,
+    "triangles": 6920,
+    "bbox_min_m": [
+      -0.0402,
+      -0.0492,
+      -0.0544
+    ],
+    "bbox_max_m": [
+      0.0456,
+      0.0426,
+      0.0006
+    ],
+    "size_m": [
+      0.0857,
+      0.0918,
+      0.055
+    ],
+    "obj": "environments/assets/meshes/rock_06.obj",
+    "obj_bytes": 649752
+  },
+  "rock_07": {
+    "vertices": 3789,
+    "triangles": 6820,
+    "bbox_min_m": [
+      -0.0541,
+      -0.0378,
+      -0.0485
+    ],
+    "bbox_max_m": [
+      0.0427,
+      0.036,
+      0.0118
+    ],
+    "size_m": [
+      0.0968,
+      0.0738,
+      0.0603
+    ],
+    "obj": "environments/assets/meshes/rock_07.obj",
+    "obj_bytes": 636330
+  }
+}

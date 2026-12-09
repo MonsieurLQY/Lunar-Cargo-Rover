@@ -1,0 +1,200 @@
+<mujoco model="lunar_cargo_rover">
+  <compiler angle="degree"/>
+  <option timestep="0.002" gravity="0 0 -1.62" integrator="implicitfast"/>
+  <visual>
+    <global offwidth="1280" offheight="720"/>
+  </visual>
+
+  <asset>
+    <texture name="lunar_ground" type="2d" builtin="checker" width="256" height="256"
+             rgb1="0.28 0.27 0.26" rgb2="0.33 0.32 0.31"/>
+    <material name="regolith" texture="lunar_ground" texrepeat="12 12" reflectance="0.04"/>
+
+    <!-- Separate rigid-body STL meshes exported from SolidWorks -->
+    <mesh name="rover_body_mesh" file="assets/chassis.stl"/>
+    <mesh name="steer_knuckle_mesh" file="assets/steering.stl"/>
+    <mesh name="wheel_mesh" file="assets/wheel.stl"/>
+    <mesh name="cargo_module_mesh" file="assets/cargo.stl"/>
+    <mesh name="cargo_leg_mesh" file="assets/leg.stl"/>
+  </asset>
+
+  <default>
+    <default class="visual_mesh">
+      <geom type="mesh" contype="0" conaffinity="0" group="1" mass="0"/>
+    </default>
+    <default class="collision_prim">
+      <geom contype="1" conaffinity="1" group="3" rgba="0.5 0.5 0.5 0"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <include file="flat.xml"/>
+
+    <!-- ==================== 1. ROVER CHASSIS & CAB ==================== -->
+    <body name="rover" pos="0 0 0.32">
+      <freejoint name="rover_pose"/>
+
+      <!-- SolidWorks Visual Mesh -->
+      <geom class="visual_mesh" mesh="rover_body_mesh" rgba="0.88 0.89 0.92 1"/>
+
+      <!-- Physics Collision Primitives (rear height <= 0.44 m world Z for cargo clearance) -->
+      <geom name="col_rear_deck" class="collision_prim" type="box"
+            pos="-0.24 0 -0.03" size="0.58 0.35 0.09" mass="24"/>
+      <geom name="col_front_nose" class="collision_prim" type="box"
+            pos="0.62 0 -0.03" size="0.28 0.25 0.09" mass="8"/>
+      <geom name="col_cab" class="collision_prim" type="box"
+            pos="0.66 0 0.39" size="0.22 0.33 0.33" mass="10"/>
+      <geom name="col_saddle" class="collision_prim" type="box"
+            pos="-0.25 0 0.09" size="0.31 0.27 0.03" mass="4" friction="0.9 0.005 0.0001"/>
+      <geom name="col_cradle_wing_l" class="collision_prim" type="box"
+            pos="-0.25 0.21 0.15" size="0.25 0.055 0.018" euler="32 0 0" mass="1.0"/>
+      <geom name="col_cradle_wing_r" class="collision_prim" type="box"
+            pos="-0.25 -0.21 0.15" size="0.25 0.055 0.018" euler="-32 0 0" mass="1.0"/>
+
+      <!-- Kinematic control reference point: projection of rear-4-wheel center onto ground (Z_world = 0) -->
+      <site name="control_origin" pos="-0.375 0.0 -0.32" size="0.02" rgba="0.2 0.9 0.4 0"/>
+      <include file="../../mounts.xml"/>
+
+      <!-- Front Left Steerable Wheel Assembly (Steer Hinge + Wheel Hinge) -->
+      <body name="steer_knuckle_left" pos="0.65 0.48 -0.10">
+        <joint name="steer_left_front" type="hinge" axis="0 0 1"
+               range="-35 35" damping="8.0" armature="0.05"/>
+        <geom class="visual_mesh" mesh="steer_knuckle_mesh" rgba="0.20 0.49 0.72 1"/>
+        <geom class="collision_prim" type="cylinder" pos="0 0 0.06" size="0.035 0.06" mass="1.2"/>
+
+        <body name="tire_left_front" pos="0 0 0">
+          <joint name="wheel_left_front" type="hinge" axis="0 1 0" damping="0.3" armature="0.02"/>
+          <geom class="visual_mesh" mesh="wheel_mesh" rgba="0.18 0.19 0.21 1"/>
+          <geom name="col_tire_lf" class="collision_prim" type="cylinder"
+                size="0.22 0.075" euler="90 0 0" mass="3.0" friction="1.3 0.005 0.0001"/>
+        </body>
+      </body>
+
+      <!-- Front Right Steerable Wheel Assembly (Steer Hinge + Wheel Hinge) -->
+      <body name="steer_knuckle_right" pos="0.65 -0.48 -0.10">
+        <joint name="steer_right_front" type="hinge" axis="0 0 1"
+               range="-35 35" damping="8.0" armature="0.05"/>
+        <geom class="visual_mesh" mesh="steer_knuckle_mesh" rgba="0.20 0.49 0.72 1"/>
+        <geom class="collision_prim" type="cylinder" pos="0 0 0.06" size="0.035 0.06" mass="1.2"/>
+
+        <body name="tire_right_front" pos="0 0 0">
+          <joint name="wheel_right_front" type="hinge" axis="0 1 0" damping="0.3" armature="0.02"/>
+          <geom class="visual_mesh" mesh="wheel_mesh" rgba="0.18 0.19 0.21 1"/>
+          <geom name="col_tire_rf" class="collision_prim" type="cylinder"
+                size="0.22 0.075" euler="90 0 0" mass="3.0" friction="1.3 0.005 0.0001"/>
+        </body>
+      </body>
+
+      <!-- Middle & Rear Fixed-Direction Driven Wheels (4 Wheel Hinges) -->
+      <body name="tire_left_middle" pos="-0.10 0.48 -0.10">
+        <joint name="wheel_left_middle" type="hinge" axis="0 1 0" damping="0.3" armature="0.02"/>
+        <geom class="visual_mesh" mesh="wheel_mesh" rgba="0.18 0.19 0.21 1"/>
+        <geom name="col_tire_lm" class="collision_prim" type="cylinder"
+              size="0.22 0.075" euler="90 0 0" mass="3.0" friction="1.3 0.005 0.0001"/>
+      </body>
+
+      <body name="tire_right_middle" pos="-0.10 -0.48 -0.10">
+        <joint name="wheel_right_middle" type="hinge" axis="0 1 0" damping="0.3" armature="0.02"/>
+        <geom class="visual_mesh" mesh="wheel_mesh" rgba="0.18 0.19 0.21 1"/>
+        <geom name="col_tire_rm" class="collision_prim" type="cylinder"
+              size="0.22 0.075" euler="90 0 0" mass="3.0" friction="1.3 0.005 0.0001"/>
+      </body>
+
+      <body name="tire_left_rear" pos="-0.65 0.48 -0.10">
+        <joint name="wheel_left_rear" type="hinge" axis="0 1 0" damping="0.3" armature="0.02"/>
+        <geom class="visual_mesh" mesh="wheel_mesh" rgba="0.18 0.19 0.21 1"/>
+        <geom name="col_tire_lr" class="collision_prim" type="cylinder"
+              size="0.22 0.075" euler="90 0 0" mass="3.0" friction="1.3 0.005 0.0001"/>
+      </body>
+
+      <body name="tire_right_rear" pos="-0.65 -0.48 -0.10">
+        <joint name="wheel_right_rear" type="hinge" axis="0 1 0" damping="0.3" armature="0.02"/>
+        <geom class="visual_mesh" mesh="wheel_mesh" rgba="0.18 0.19 0.21 1"/>
+        <geom name="col_tire_rr" class="collision_prim" type="cylinder"
+              size="0.22 0.075" euler="90 0 0" mass="3.0" friction="1.3 0.005 0.0001"/>
+      </body>
+    </body>
+
+    <!-- ==================== 2. INDEPENDENT CARGO & 4 EXTENDABLE LEGS ==================== -->
+    <body name="cargo" pos="-0.25 0 0.78">
+      <freejoint name="cargo_pose"/>
+
+      <!-- SolidWorks Visual Mesh (cylindrical module + keel + 4 outrigger sleeves) -->
+      <geom class="visual_mesh" mesh="cargo_module_mesh" rgba="0.82 0.86 0.90 1"/>
+
+      <!-- Collision Primitive: pure cylindrical cargo body (bottom rests at Z=0.44 m on rover cradle) -->
+      <geom name="col_cargo_cyl" class="collision_prim" type="cylinder"
+            size="0.34 0.54" euler="0 90 0" mass="20" friction="0.9 0.005 0.0001"/>
+
+      <!-- 4 Independent Telescopic Cargo Legs (Lateral Y = ±0.72 m > rover tire outer ±0.555 m!) -->
+      <body name="cargo_leg_fl" pos="0.42 0.72 -0.18">
+        <joint name="leg_front_left" type="slide" axis="0 0 -1" range="0 0.65" damping="35" armature="0.05"/>
+        <geom class="visual_mesh" mesh="cargo_leg_mesh" rgba="0.72 0.62 0.20 1"/>
+        <geom name="col_leg_fl_rod" class="collision_prim" type="cylinder"
+              pos="0 0 0.01" size="0.028 0.28" mass="0.8"/>
+        <geom name="col_leg_fl_foot" class="collision_prim" type="cylinder"
+              pos="0 0 -0.288" size="0.065 0.012" mass="0.4" friction="1.4 0.01 0.001"/>
+      </body>
+
+      <body name="cargo_leg_fr" pos="0.42 -0.72 -0.18">
+        <joint name="leg_front_right" type="slide" axis="0 0 -1" range="0 0.65" damping="35" armature="0.05"/>
+        <geom class="visual_mesh" mesh="cargo_leg_mesh" rgba="0.72 0.62 0.20 1"/>
+        <geom name="col_leg_fr_rod" class="collision_prim" type="cylinder"
+              pos="0 0 0.01" size="0.028 0.28" mass="0.8"/>
+        <geom name="col_leg_fr_foot" class="collision_prim" type="cylinder"
+              pos="0 0 -0.288" size="0.065 0.012" mass="0.4" friction="1.4 0.01 0.001"/>
+      </body>
+
+      <body name="cargo_leg_rl" pos="-0.42 0.72 -0.18">
+        <joint name="leg_rear_left" type="slide" axis="0 0 -1" range="0 0.65" damping="35" armature="0.05"/>
+        <geom class="visual_mesh" mesh="cargo_leg_mesh" rgba="0.72 0.62 0.20 1"/>
+        <geom name="col_leg_rl_rod" class="collision_prim" type="cylinder"
+              pos="0 0 0.01" size="0.028 0.28" mass="0.8"/>
+        <geom name="col_leg_rl_foot" class="collision_prim" type="cylinder"
+              pos="0 0 -0.288" size="0.065 0.012" mass="0.4" friction="1.4 0.01 0.001"/>
+      </body>
+
+      <body name="cargo_leg_rr" pos="-0.42 -0.72 -0.18">
+        <joint name="leg_rear_right" type="slide" axis="0 0 -1" range="0 0.65" damping="35" armature="0.05"/>
+        <geom class="visual_mesh" mesh="cargo_leg_mesh" rgba="0.72 0.62 0.20 1"/>
+        <geom name="col_leg_rr_rod" class="collision_prim" type="cylinder"
+              pos="0 0 0.01" size="0.028 0.28" mass="0.8"/>
+        <geom name="col_leg_rr_foot" class="collision_prim" type="cylinder"
+              pos="0 0 -0.288" size="0.065 0.012" mass="0.4" friction="1.4 0.01 0.001"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <!-- Cargo Latch Constraint (Initially Active, Released During Unloading) -->
+  <equality>
+    <weld name="cargo_lock" body1="rover" body2="cargo" solref="0.01 1" solimp="0.95 0.99 0.001"/>
+  </equality>
+
+  <!-- Actuators: 6 Wheel Velocity + 2 Front Steering Position + 4 Cargo Leg Slide Position -->
+  <actuator>
+    <!-- 6 Independent Wheel Velocity Actuators -->
+    <velocity name="drive_left_front" joint="wheel_left_front" kv="20" forcerange="-35 35"/>
+    <velocity name="drive_left_middle" joint="wheel_left_middle" kv="20" forcerange="-35 35"/>
+    <velocity name="drive_left_rear" joint="wheel_left_rear" kv="20" forcerange="-35 35"/>
+    <velocity name="drive_right_front" joint="wheel_right_front" kv="20" forcerange="-35 35"/>
+    <velocity name="drive_right_middle" joint="wheel_right_middle" kv="20" forcerange="-35 35"/>
+    <velocity name="drive_right_rear" joint="wheel_right_rear" kv="20" forcerange="-35 35"/>
+
+    <!-- 2 Independent Front Steering Position Actuators (±35 deg = ±0.610865 rad) -->
+    <position name="steer_act_left_front" joint="steer_left_front" kp="180" kv="18"
+              ctrlrange="-0.610865 0.610865" forcerange="-80 80"/>
+    <position name="steer_act_right_front" joint="steer_right_front" kp="180" kv="18"
+              ctrlrange="-0.610865 0.610865" forcerange="-80 80"/>
+
+    <!-- 4 Independent Cargo Leg Slide Position Actuators (0 .. 0.65 m) -->
+    <position name="extend_front_left" joint="leg_front_left" kp="450" kv="90"
+              ctrlrange="0 0.65" forcerange="-80 80"/>
+    <position name="extend_front_right" joint="leg_front_right" kp="450" kv="90"
+              ctrlrange="0 0.65" forcerange="-80 80"/>
+    <position name="extend_rear_left" joint="leg_rear_left" kp="450" kv="90"
+              ctrlrange="0 0.65" forcerange="-80 80"/>
+    <position name="extend_rear_right" joint="leg_rear_right" kp="450" kv="90"
+              ctrlrange="0 0.65" forcerange="-80 80"/>
+  </actuator>
+  <include file="../../imu.xml"/>
+</mujoco>

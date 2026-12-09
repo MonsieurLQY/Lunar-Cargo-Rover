@@ -1,0 +1,114 @@
+{
+  "lunar_dust_01_diff_2k.jpg": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mean_rgb": [
+      126.7,
+      119.9,
+      109.9
+    ],
+    "mean_lum": 120.6,
+    "lum_std": 6.2,
+    "mean_sat": 0.133
+  },
+  "lunar_flat_01_diff_2k.jpg": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mean_rgb": [
+      136.7,
+      130.3,
+      119.1
+    ],
+    "mean_lum": 130.9,
+    "lum_std": 4.8,
+    "mean_sat": 0.129
+  },
+  "lunar_gravel_01_diff_1k.jpg": {
+    "size": [
+      1024,
+      1024
+    ],
+    "mean_rgb": [
+      106.8,
+      107.7,
+      103.6
+    ],
+    "mean_lum": 107.2,
+    "lum_std": 21.9,
+    "mean_sat": 0.059
+  },
+  "lunar_gravel_02_diff_1k.jpg": {
+    "size": [
+      1024,
+      1024
+    ],
+    "mean_rgb": [
+      159.8,
+      148.1,
+      137.5
+    ],
+    "mean_lum": 149.8,
+    "lum_std": 44.7,
+    "mean_sat": 0.158
+  },
+  "lunar_ground_01_diff_2k.jpg": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mean_rgb": [
+      125.7,
+      118.7,
+      108.7
+    ],
+    "mean_lum": 119.5,
+    "lum_std": 2.6,
+    "mean_sat": 0.135
+  },
+  "lunar_ground_02_diff_2k.jpg": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mean_rgb": [
+      126.8,
+      119.8,
+      109.8
+    ],
+    "mean_lum": 120.5,
+    "lum_std": 1.8,
+    "mean_sat": 0.134
+  },
+  "lunar_ground_03_diff_2k.jpg": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mean_rgb": [
+      136.3,
+      129.3,
+      119.3
+    ],
+    "mean_lum": 130.1,
+    "lum_std": 1.7,
+    "mean_sat": 0.125
+  },
+  "lunar_ground_04_diff_2k.jpg": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mean_rgb": [
+      138.5,
+      131.7,
+      121.4
+    ],
+    "mean_lum": 132.4,
+    "lum_std": 2.1,
+    "mean_sat": 0.124
+  }
+}

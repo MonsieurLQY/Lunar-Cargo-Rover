@@ -1,0 +1,619 @@
+{
+  "generated_utc": "2026-12-08T14:45:21Z",
+  "source": "Poly Haven (polyhaven.com)",
+  "license": "CC0 1.0",
+  "downloads": [
+    {
+      "key": "rock_01",
+      "kind": "mesh",
+      "asset_id": "moon_rock_01",
+      "title": "Moon Rock 01",
+      "page_url": "https://polyhaven.com/a/moon_rock_01",
+      "authors": {
+        "Greg Zaal": "Photography",
+        "Rico Cilliers": "Photography",
+        "Jenelle van Heerden": "Processing",
+        "Dario Barresi": "Processing"
+      },
+      "license": "CC0 1.0 (Poly Haven)",
+      "dimensions_mm": [
+        212.27321028709412,
+        111.70050874352455,
+        75.25125704705715
+      ],
+      "files": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/moon_rock_01/moon_rock_01_1k.gltf",
+          "role": "gltf",
+          "path": "environments/assets/meshes/original/gltf/rock_01/rock_01.gltf",
+          "bytes": 7088,
+          "sha256": "004cc353fa0c29572a9ba40535f3716c297466fdf2c650d36deaf9e27eed5ce7"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moon_rock_01/moon_rock_01_nor_gl_1k.jpg",
+          "role": "1k",
+          "path": "environments/assets/meshes/original/gltf/rock_01/textures/moon_rock_01_nor_gl_1k.jpg",
+          "bytes": 645714,
+          "sha256": "0b58d5009e7b317698eaff224bcf01c912c11ffc52203a728940e5e46a7494e9"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moon_rock_01/moon_rock_01_diff_1k.jpg",
+          "role": "1k",
+          "path": "environments/assets/meshes/original/gltf/rock_01/textures/moon_rock_01_diff_1k.jpg",
+          "bytes": 276354,
+          "sha256": "1cdcb7dea183431326751abc03d30f89f1c51e99ce5b851401d51bd38f606c0b"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moon_rock_01/moon_rock_01_arm_1k.jpg",
+          "role": "1k",
+          "path": "environments/assets/meshes/original/gltf/rock_01/textures/moon_rock_01_arm_1k.jpg",
+          "bytes": 330395,
+          "sha256": "168cbef24f61a6602068d634f858a297bfa7b3675a43be6230e0daf2e8953cf9"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/moon_rock_01/moon_rock_01.bin",
+          "role": "01",
+          "path": "environments/assets/meshes/original/gltf/rock_01/moon_rock_01.bin",
+          "bytes": 448168,
+          "sha256": "c6671327046efd27ab1a97c4c716412f209a063184e65f0376e3be6583e8f52a"
+        }
+      ]
+    },
+    {
+      "key": "rock_02",
+      "kind": "mesh",
+      "asset_id": "moon_rock_02",
+      "title": "Moon Rock 02",
+      "page_url": "https://polyhaven.com/a/moon_rock_02",
+      "authors": {
+        "Rico Cilliers": "Photography",
+        "Greg Zaal": "Photography",
+        "Jenelle van Heerden": "Processing"
+      },
+      "license": "CC0 1.0 (Poly Haven)",
+      "dimensions_mm": [
+        247.19828367233276,
+        251.9308477640152,
+        202.34621362760663
+      ],
+      "files": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/moon_rock_02/moon_rock_02_1k.gltf",
+          "role": "gltf",
+          "path": "environments/assets/meshes/original/gltf/rock_02/rock_02.gltf",
+          "bytes": 2782,
+          "sha256": "fada2419ab6de440c24081bf06545f37c41c3d4f8bb57fc4d1ba45bdb35baf5d"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moon_rock_02/moon_rock_02_nor_gl_1k.jpg",
+          "role": "1k",
+          "path": "environments/assets/meshes/original/gltf/rock_02/textures/moon_rock_02_nor_gl_1k.jpg",
+          "bytes": 675121,
+          "sha256": "6c7a4c51e89ee1b66b243a8341e8491bcc5a9151c30feee5b35e19742106f872"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moon_rock_02/moon_rock_02_diff_1k.jpg",
+          "role": "1k",
+          "path": "environments/assets/meshes/original/gltf/rock_02/textures/moon_rock_02_diff_1k.jpg",
+          "bytes": 394361,
+          "sha256": "2df7bedcd0f169d76f37af52768c2a674019b6c6b812492a47c230726cff96ad"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moon_rock_02/moon_rock_02_arm_1k.jpg",
+          "role": "1k",
+          "path": "environments/assets/meshes/original/gltf/rock_02/textures/moon_rock_02_arm_1k.jpg",
+          "bytes": 366382,
+          "sha256": "4b87eaca9c57ecb145b26033cfb9fbb03191b67777458e4e699eaca823cca0e2"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/moon_rock_02/moon_rock_02.bin",
+          "role": "02",
+          "path": "environments/assets/meshes/original/gltf/rock_02/moon_rock_02.bin",
+          "bytes": 78928,
+          "sha256": "3ba6af10eebb46347e4e0c9d3e2a836d1328525d9d47e82b798a13d9ca2b216f"
+        }
+      ]
+    },
+    {
+      "key": "rock_03",
+      "kind": "mesh",
+      "asset_id": "moon_rock_03",
+      "title": "Moon Rock 03",
+      "page_url": "https://polyhaven.com/a/moon_rock_03",
+      "authors": {
+        "Greg Zaal": "Photography",
+        "Rico Cilliers": "Photography",
+        "Jenelle van Heerden": "Processing"
+      },
+      "license": "CC0 1.0 (Poly Haven)",
+      "dimensions_mm": [
+        112.28010803461075,
+        86.23043820261955,
+        58.39346128050238
+      ],
+      "files": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/moon_rock_03/moon_rock_03_1k.gltf",
+          "role": "gltf",
+          "path": "environments/assets/meshes/original/gltf/rock_03/rock_03.gltf",
+          "bytes": 2789,
+          "sha256": "aee7860497473cba4d06038abaa37e6da675cc97a4e7fa2fdee28ebf8844eea1"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moon_rock_03/moon_rock_03_nor_gl_1k.jpg",
+          "role": "1k",
+          "path": "environments/assets/meshes/original/gltf/rock_03/textures/moon_rock_03_nor_gl_1k.jpg",
+          "bytes": 686128,
+          "sha256": "b5ace21b213a3c76ba6e0fabd37a9150ef4b525214fb5eba17546ec480f14bf7"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moon_rock_03/moon_rock_03_diff_1k.jpg",
+          "role": "1k",
+          "path": "environments/assets/meshes/original/gltf/rock_03/textures/moon_rock_03_diff_1k.jpg",
+          "bytes": 299288,
+          "sha256": "ab94cec085c5e6c5db832f7c69c504bfefcffce0a0c2215f592ebcbbaa12862b"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moon_rock_03/moon_rock_03_arm_1k.jpg",
+          "role": "1k",
+          "path": "environments/assets/meshes/original/gltf/rock_03/textures/moon_rock_03_arm_1k.jpg",
+          "bytes": 349061,
+          "sha256": "748403657a81b7c38c2cf8ddce22d8f41212a33a41520a92df79ba31c9b229dc"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/moon_rock_03/moon_rock_03.bin",
+          "role": "03",
+          "path": "environments/assets/meshes/original/gltf/rock_03/moon_rock_03.bin",
+          "bytes": 131060,
+          "sha256": "b9e79d1c12719515f48b8e27ddf692f9e2076ad4eafd1cf4a4d12d1bcc6d85df"
+        }
+      ]
+    },
+    {
+      "key": "rock_04",
+      "kind": "mesh",
+      "asset_id": "moon_rock_04",
+      "title": "Moon Rock 04",
+      "page_url": "https://polyhaven.com/a/moon_rock_04",
+      "authors": {
+        "Greg Zaal": "Photography",
+        "Rico Cilliers": "Photography",
+        "Jenelle van Heerden": "Processing"
+      },
+      "license": "CC0 1.0 (Poly Haven)",
+      "dimensions_mm": [
+        119.77694556117058,
+        173.899844288826,
+        53.921069484204054
+      ],
+      "files": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/moon_rock_04/moon_rock_04_1k.gltf",
+          "role": "gltf",
+          "path": "environments/assets/meshes/original/gltf/rock_04/rock_04.gltf",
+          "bytes": 2786,
+          "sha256": "09f7f305fd3e3711a4d52712bdb2e935cfcf669c30965827f089b57d81930d0f"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moon_rock_04/moon_rock_04_nor_gl_1k.jpg",
+          "role": "1k",
+          "path": "environments/assets/meshes/original/gltf/rock_04/textures/moon_rock_04_nor_gl_1k.jpg",
+          "bytes": 666275,
+          "sha256": "a62082b898900550d273a9af0207ed7bf3d1fcb2e742a21361216af5e2e86bf3"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moon_rock_04/moon_rock_04_diff_1k.jpg",
+          "role": "1k",
+          "path": "environments/assets/meshes/original/gltf/rock_04/textures/moon_rock_04_diff_1k.jpg",
+          "bytes": 325832,
+          "sha256": "4d94c93aa585555d7aedc579b7bdd160a38b5ee47ef96a1e6c20a9134aaee2ba"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moon_rock_04/moon_rock_04_arm_1k.jpg",
+          "role": "1k",
+          "path": "environments/assets/meshes/original/gltf/rock_04/textures/moon_rock_04_arm_1k.jpg",
+          "bytes": 361429,
+          "sha256": "9b0f994f4e0a8b815a6fa017a07ec4e7b4bb1dfa66fee9851a1fe11ec22f966b"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/moon_rock_04/moon_rock_04.bin",
+          "role": "04",
+          "path": "environments/assets/meshes/original/gltf/rock_04/moon_rock_04.bin",
+          "bytes": 175960,
+          "sha256": "561664fd5fcac47a00012f050af4e427c8357f156497189f063d67e38a64ce5e"
+        }
+      ]
+    },
+    {
+      "key": "rock_05",
+      "kind": "mesh",
+      "asset_id": "moon_rock_05",
+      "title": "Moon Rock 05",
+      "page_url": "https://polyhaven.com/a/moon_rock_05",
+      "authors": {
+        "Greg Zaal": "Photography",
+        "Rico Cilliers": "Photography",
+        "Jenelle van Heerden": "Processing"
+      },
+      "license": "CC0 1.0 (Poly Haven)",
+      "dimensions_mm": [
+        71.70041278004646,
+        81.24681562185287,
+        73.56124802026898
+      ],
+      "files": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/moon_rock_05/moon_rock_05_1k.gltf",
+          "role": "gltf",
+          "path": "environments/assets/meshes/original/gltf/rock_05/rock_05.gltf",
+          "bytes": 2789,
+          "sha256": "f41052a54dd51d6c4e7c0b26556ea80798cf566bd9797c7c0529960b86cc0be2"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moon_rock_05/moon_rock_05_nor_gl_1k.jpg",
+          "role": "1k",
+          "path": "environments/assets/meshes/original/gltf/rock_05/textures/moon_rock_05_nor_gl_1k.jpg",
+          "bytes": 659695,
+          "sha256": "6b0b85bbade95df9ecfd2f5fb1576a3da8c98824a1c1ceea7ce2c48f6068a1d6"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moon_rock_05/moon_rock_05_diff_1k.jpg",
+          "role": "1k",
+          "path": "environments/assets/meshes/original/gltf/rock_05/textures/moon_rock_05_diff_1k.jpg",
+          "bytes": 288046,
+          "sha256": "0be388345c96c3f0da59ba69cac23a4579a7804e34e46f6a9f130b73db45a216"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moon_rock_05/moon_rock_05_arm_1k.jpg",
+          "role": "1k",
+          "path": "environments/assets/meshes/original/gltf/rock_05/textures/moon_rock_05_arm_1k.jpg",
+          "bytes": 353183,
+          "sha256": "7697d7612515f5f96aae196d769e44d458084afcfd91a260379a877d06ec5dc3"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/moon_rock_05/moon_rock_05.bin",
+          "role": "05",
+          "path": "environments/assets/meshes/original/gltf/rock_05/moon_rock_05.bin",
+          "bytes": 226972,
+          "sha256": "15fd7e9cc1a2636c432a5f7cf3112dcf60bca059068db0f18e212e693c7af07e"
+        }
+      ]
+    },
+    {
+      "key": "rock_06",
+      "kind": "mesh",
+      "asset_id": "moon_rock_06",
+      "title": "Moon Rock 06",
+      "page_url": "https://polyhaven.com/a/moon_rock_06",
+      "authors": {
+        "Greg Zaal": "Photography",
+        "Jenelle van Heerden": "Processing",
+        "Rico Cilliers": "Photography"
+      },
+      "license": "CC0 1.0 (Poly Haven)",
+      "dimensions_mm": [
+        85.80135554075241,
+        91.83185920119286,
+        55.31582306139171
+      ],
+      "files": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/moon_rock_06/moon_rock_06_1k.gltf",
+          "role": "gltf",
+          "path": "environments/assets/meshes/original/gltf/rock_06/rock_06.gltf",
+          "bytes": 2790,
+          "sha256": "8761f36dc8a800d326dcabb826a15b39d07aa8f3663ef4b591c79f8d2016e320"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moon_rock_06/moon_rock_06_nor_gl_1k.jpg",
+          "role": "1k",
+          "path": "environments/assets/meshes/original/gltf/rock_06/textures/moon_rock_06_nor_gl_1k.jpg",
+          "bytes": 628363,
+          "sha256": "bc5c052a09b6a79a897a5d0021fe478be19170c76802aa0b315d3dbba8a10f73"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moon_rock_06/moon_rock_06_diff_1k.jpg",
+          "role": "1k",
+          "path": "environments/assets/meshes/original/gltf/rock_06/textures/moon_rock_06_diff_1k.jpg",
+          "bytes": 339277,
+          "sha256": "2b70037d05ee05df98893d60adf4e63795a5e5922b4562ff03c3fb659e3b9498"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moon_rock_06/moon_rock_06_arm_1k.jpg",
+          "role": "1k",
+          "path": "environments/assets/meshes/original/gltf/rock_06/textures/moon_rock_06_arm_1k.jpg",
+          "bytes": 345311,
+          "sha256": "1955fd2613d0e2d0a7edffa6f5ce1d25eec8394f7ed484a3daaa46d3a29dc6f3"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/moon_rock_06/moon_rock_06.bin",
+          "role": "06",
+          "path": "environments/assets/meshes/original/gltf/rock_06/moon_rock_06.bin",
+          "bytes": 165072,
+          "sha256": "41885795c796e492cc8158fe8ada1ac2cf0d0b91cbcb9bf6f473b81cabfd7418"
+        }
+      ]
+    },
+    {
+      "key": "rock_07",
+      "kind": "mesh",
+      "asset_id": "moon_rock_07",
+      "title": "Moon Rock 07",
+      "page_url": "https://polyhaven.com/a/moon_rock_07",
+      "authors": {
+        "Greg Zaal": "Photography",
+        "Rico Cilliers": "Photography",
+        "Jenelle van Heerden": "Processing"
+      },
+      "license": "CC0 1.0 (Poly Haven)",
+      "dimensions_mm": [
+        96.8347117304802,
+        73.83224368095398,
+        60.427604243159294
+      ],
+      "files": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/moon_rock_07/moon_rock_07_1k.gltf",
+          "role": "gltf",
+          "path": "environments/assets/meshes/original/gltf/rock_07/rock_07.gltf",
+          "bytes": 2787,
+          "sha256": "5aec6881f1c76cfd57a9c58c356bf2bf69c5acb80705246fc5df63dde9fc906e"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moon_rock_07/moon_rock_07_nor_gl_1k.jpg",
+          "role": "1k",
+          "path": "environments/assets/meshes/original/gltf/rock_07/textures/moon_rock_07_nor_gl_1k.jpg",
+          "bytes": 587027,
+          "sha256": "c5c40bd39c605ac2128bfa17d869868c73dad9af830fcda5be0f84ea83cebea6"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moon_rock_07/moon_rock_07_diff_1k.jpg",
+          "role": "1k",
+          "path": "environments/assets/meshes/original/gltf/rock_07/textures/moon_rock_07_diff_1k.jpg",
+          "bytes": 318944,
+          "sha256": "ea0228898a9ee7cbca4392aa385d5998f6769adcc70b3d778ccde4b944029617"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/moon_rock_07/moon_rock_07_arm_1k.jpg",
+          "role": "1k",
+          "path": "environments/assets/meshes/original/gltf/rock_07/textures/moon_rock_07_arm_1k.jpg",
+          "bytes": 311598,
+          "sha256": "b3e39d8b88a181960c6b950c9f7642addbec3793aeda319e577d5154d9ec4be3"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/moon_rock_07/moon_rock_07.bin",
+          "role": "07",
+          "path": "environments/assets/meshes/original/gltf/rock_07/moon_rock_07.bin",
+          "bytes": 162168,
+          "sha256": "86d82068bc2d7f65cf653e9e591cd14b40e3ef893924dba46a8c9747269f1e14"
+        }
+      ]
+    },
+    {
+      "key": "lunar_ground_01",
+      "kind": "texture",
+      "asset_id": "moon_01",
+      "title": "Moon 01",
+      "page_url": "https://polyhaven.com/a/moon_01",
+      "authors": {
+        "Greg Zaal": "Photography",
+        "Rico Cilliers": "Photography",
+        "Jenelle van Heerden": "Photography",
+        "Dario Barresi": "Processing"
+      },
+      "license": "CC0 1.0 (Poly Haven)",
+      "tile_size_m": 3100.0001430511475,
+      "files": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/moon_01/moon_01_diff_2k.jpg",
+          "role": "diffuse",
+          "path": "environments/assets/textures/lunar_ground_01_diff_2k.jpg",
+          "bytes": 1486173,
+          "sha256": "9527d2c2abba5751c84df872514227e49f64e5041b7ee48178e5cb5da0a6b374"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/moon_01/moon_01_nor_gl_1k.jpg",
+          "role": "normal_gl",
+          "path": "environments/assets/textures/lunar_ground_01_norm_1k.jpg",
+          "bytes": 1298713,
+          "sha256": "cd0f110d7a5079fa2ae3739f91cad85480b5314fd2b414998a08f1f444c6a110"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/moon_01/moon_01_rough_1k.jpg",
+          "role": "rough",
+          "path": "environments/assets/textures/lunar_ground_01_roug_1k.jpg",
+          "bytes": 111333,
+          "sha256": "483d2254502ddfd8a2310ec623418477e8a55e4d150717aef049ab3588506ba6"
+        }
+      ]
+    },
+    {
+      "key": "lunar_ground_02",
+      "kind": "texture",
+      "asset_id": "moon_02",
+      "title": "Moon 02",
+      "page_url": "https://polyhaven.com/a/moon_02",
+      "authors": {
+        "Greg Zaal": "Photography",
+        "Rico Cilliers": "Photography",
+        "Jenelle van Heerden": "Photography",
+        "Dario Barresi": "Processing"
+      },
+      "license": "CC0 1.0 (Poly Haven)",
+      "tile_size_m": 3100.0001430511475,
+      "files": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/moon_02/moon_02_diff_2k.jpg",
+          "role": "diffuse",
+          "path": "environments/assets/textures/lunar_ground_02_diff_2k.jpg",
+          "bytes": 1517123,
+          "sha256": "245b6b864ee5771dea2fbfbc4f65f48b9601c918f2a0943c789af758e0620b9b"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/moon_02/moon_02_nor_gl_1k.jpg",
+          "role": "normal_gl",
+          "path": "environments/assets/textures/lunar_ground_02_norm_1k.jpg",
+          "bytes": 1272451,
+          "sha256": "93c4f7f6facfdee5b997aa1c22005bfa0957eeaa22134f640ab0d612b6516ae0"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/moon_02/moon_02_rough_1k.jpg",
+          "role": "rough",
+          "path": "environments/assets/textures/lunar_ground_02_roug_1k.jpg",
+          "bytes": 130735,
+          "sha256": "5cfe769b7b9193829accdfb11b2d5657a786addb3aaed3169d7b660b049f779e"
+        }
+      ]
+    },
+    {
+      "key": "lunar_ground_03",
+      "kind": "texture",
+      "asset_id": "moon_03",
+      "title": "Moon 03",
+      "page_url": "https://polyhaven.com/a/moon_03",
+      "authors": {
+        "Greg Zaal": "Photography",
+        "Rico Cilliers": "Photography",
+        "Jenelle van Heerden": "All"
+      },
+      "license": "CC0 1.0 (Poly Haven)",
+      "tile_size_m": 3199.9998092651367,
+      "files": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/moon_03/moon_03_diff_2k.jpg",
+          "role": "diffuse",
+          "path": "environments/assets/textures/lunar_ground_03_diff_2k.jpg",
+          "bytes": 1036694,
+          "sha256": "de5b131109f3092d0449da9f883dd12b24b1e650bc03c117bee1e1846eb57079"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/moon_03/moon_03_nor_gl_1k.jpg",
+          "role": "normal_gl",
+          "path": "environments/assets/textures/lunar_ground_03_norm_1k.jpg",
+          "bytes": 1324571,
+          "sha256": "0f43fbf187a59ebd7d21ee8997d92821769f7be48d42bf59ce4f9e8bf5b891ae"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/moon_03/moon_03_rough_1k.jpg",
+          "role": "rough",
+          "path": "environments/assets/textures/lunar_ground_03_roug_1k.jpg",
+          "bytes": 90773,
+          "sha256": "d952e54d1bf1a115656cf18174a58dd6d9e6fde59dc47cbc66ca68e88290a9a0"
+        }
+      ]
+    },
+    {
+      "key": "lunar_ground_04",
+      "kind": "texture",
+      "asset_id": "moon_04",
+      "title": "Moon 04",
+      "page_url": "https://polyhaven.com/a/moon_04",
+      "authors": {
+        "Greg Zaal": "Photography",
+        "Rico Cilliers": "Photography",
+        "Jenelle van Heerden": "All"
+      },
+      "license": "CC0 1.0 (Poly Haven)",
+      "tile_size_m": 3199.9998092651367,
+      "files": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/moon_04/moon_04_diff_2k.jpg",
+          "role": "diffuse",
+          "path": "environments/assets/textures/lunar_ground_04_diff_2k.jpg",
+          "bytes": 1050232,
+          "sha256": "8d0021790b5ccbb7fce0ea09a59bd1b8579439ae1d05c4469a38eb783f3d262d"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/moon_04/moon_04_nor_gl_1k.jpg",
+          "role": "normal_gl",
+          "path": "environments/assets/textures/lunar_ground_04_norm_1k.jpg",
+          "bytes": 1294155,
+          "sha256": "bcf757049c9f0b763853d99c13ba590584817c728735ebf9b00a66e876482c65"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/moon_04/moon_04_rough_1k.jpg",
+          "role": "rough",
+          "path": "environments/assets/textures/lunar_ground_04_roug_1k.jpg",
+          "bytes": 278761,
+          "sha256": "6b9812c744bea38c90e91b6a2a4a74edf0eab4c8df6b9739d365fb59a5a3a0de"
+        }
+      ]
+    },
+    {
+      "key": "lunar_dust_01",
+      "kind": "texture",
+      "asset_id": "moon_dusted_01",
+      "title": "Moon Dusted 01",
+      "page_url": "https://polyhaven.com/a/moon_dusted_01",
+      "authors": {
+        "Greg Zaal": "Photography",
+        "Rico Cilliers": "Photography",
+        "Jenelle van Heerden": "Photography",
+        "Dario Barresi": "Processing"
+      },
+      "license": "CC0 1.0 (Poly Haven)",
+      "tile_size_m": 370.0000047683716,
+      "files": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/moon_dusted_01/moon_dusted_01_diff_2k.jpg",
+          "role": "diffuse",
+          "path": "environments/assets/textures/lunar_dust_01_diff_2k.jpg",
+          "bytes": 2608270,
+          "sha256": "85daac24dbd0bef9621695d23b3dec56a43b950b12d99599372e5d2b4d2752b5"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/moon_dusted_01/moon_dusted_01_nor_gl_1k.jpg",
+          "role": "normal_gl",
+          "path": "environments/assets/textures/lunar_dust_01_norm_1k.jpg",
+          "bytes": 1190131,
+          "sha256": "36be63743ab815b38a588e48719f71392abfbaeebb460c1ad3fbbddca2a4225a"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/moon_dusted_01/moon_dusted_01_rough_1k.jpg",
+          "role": "rough",
+          "path": "environments/assets/textures/lunar_dust_01_roug_1k.jpg",
+          "bytes": 286342,
+          "sha256": "f5ebfc37dca060c9c4ca3c3031ab562e419da9ea7a81dbda5011e36885b5ffb0"
+        }
+      ]
+    },
+    {
+      "key": "lunar_flat_01",
+      "kind": "texture",
+      "asset_id": "moon_flat_macro_01",
+      "title": "Moon Flat Macro 01",
+      "page_url": "https://polyhaven.com/a/moon_flat_macro_01",
+      "authors": {
+        "Greg Zaal": "Photography",
+        "Rico Cilliers": "Photography",
+        "Jenelle van Heerden": "Photography",
+        "Dario Barresi": "Processing"
+      },
+      "license": "CC0 1.0 (Poly Haven)",
+      "tile_size_m": 370.0000047683716,
+      "files": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/moon_flat_macro_01/moon_flat_macro_01_diff_2k.jpg",
+          "role": "diffuse",
+          "path": "environments/assets/textures/lunar_flat_01_diff_2k.jpg",
+          "bytes": 2445804,
+          "sha256": "611174d3f4dcd17e0ee462526328e075d536cfdfbf834b5bf1262ce5fa2cc8d2"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/moon_flat_macro_01/moon_flat_macro_01_nor_gl_1k.jpg",
+          "role": "normal_gl",
+          "path": "environments/assets/textures/lunar_flat_01_norm_1k.jpg",
+          "bytes": 402830,
+          "sha256": "c577c55f63b328c16baaaa59abfde6a71e28f7be97c155ec91928605f08cbfaa"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/moon_flat_macro_01/moon_flat_macro_01_rough_1k.jpg",
+          "role": "rough",
+          "path": "environments/assets/textures/lunar_flat_01_roug_1k.jpg",
+          "bytes": 236544,
+          "sha256": "566de0118ff173f21d20545b9789f4ef115058416a8953e791d14203e76c1789"
+        }
+      ]
+    }
+  ]
+}
