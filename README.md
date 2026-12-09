@@ -26,6 +26,8 @@ python -m scripts.run_bypass --viewer
 
 车辆先沿 +X 直行，再向右平移约 2.8 m，恢复 +X 航向后在 X 约 24 m 停车。去掉 `--viewer` 可无界面验证。该演示使用仿真位姿跟踪预设路线。
 
+窗口中的青色线是已保存的实跑基准，绿色圆点是起点，橙色圆点是停车点。轨迹记录的是地图坐标系中的 `control_origin`，CSV 包含仿真时间、平面位置和航向。今后的运行可用 `--record outputs/next_run.csv` 单独记录，基准文件位于 `simulation/data/lunar_bypass_baseline.csv`。
+
 修改机械模型、传感器安装位或岩石布局后，在仓库根目录重新生成月面场景：
 
 ```sh

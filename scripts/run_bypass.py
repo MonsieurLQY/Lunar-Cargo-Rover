@@ -2,11 +2,14 @@
 
 import argparse
 from contextlib import nullcontext
+import csv
 import math
+from pathlib import Path
 import time
 
 import mujoco
 from mujoco import viewer
+import numpy as np
 
 from controllers.ackermann import AckermannConverter
 from controllers.kinematics import wrap_to_pi
@@ -18,6 +21,40 @@ RIGHT_OFFSET = 2.8
 TURN_START_X = 7.0
 TURN_LENGTH = 6.0
 CONTROL_DT = 0.02
+BASELINE = Path(__file__).resolve().parents[1] / "simulation/data/lunar_bypass_baseline.csv"
+TRACK_COLUMNS = ("time_s", "x_m", "y_m", "yaw_rad")
+
+
+def track_sample(data, control) -> tuple[float, float, float, float]:
+    x, y = control.xpos[:2]
+    return data.time, x, y, math.atan2(control.xmat[3], control.xmat[0])
+
+
+def draw_baseline(scene, path: Path) -> None:
+    """Draw the saved control-point trajectory as viewer-only geometry."""
+    with path.open(newline="", encoding="utf-8") as file:
+        points = [np.array([float(row["x_m"]), float(row["y_m"]), 0.035])
+                  for row in csv.DictReader(file)]
+    if len(points) < 2 or len(points) + 1 > scene.maxgeom:
+        raise ValueError(f"基准轨迹点数不适合显示：{len(points)}。")
+
+    scene.ngeom = 0
+    for start, end in zip(points, points[1:]):
+        if np.linalg.norm(end - start) < 0.001:
+            continue
+        geom = scene.geoms[scene.ngeom]
+        mujoco.mjv_initGeom(geom, mujoco.mjtGeom.mjGEOM_CAPSULE,
+                            np.zeros(3), np.zeros(3), np.eye(3).ravel(),
+                            np.array([0.12, 0.85, 1.0, 1.0]))
+        mujoco.mjv_connector(geom, mujoco.mjtGeom.mjGEOM_CAPSULE, 0.045, start, end)
+        scene.ngeom += 1
+
+    for point, color in ((points[0], [0.20, 1.0, 0.45, 1.0]),
+                         (points[-1], [1.0, 0.64, 0.12, 1.0])):
+        mujoco.mjv_initGeom(scene.geoms[scene.ngeom], mujoco.mjtGeom.mjGEOM_CYLINDER,
+                            np.array([0.24, 0.24, 0.02]), point, np.eye(3).ravel(),
+                            np.array(color))
+        scene.ngeom += 1
 
 
 def reference(x: float, start_y: float) -> tuple[float, float, float]:
@@ -32,7 +69,10 @@ def reference(x: float, start_y: float) -> tuple[float, float, float]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--viewer", action="store_true", help="Watch the rover drive in real time")
+    parser.add_argument("--record", type=Path, help="Save a completed run to a new trajectory CSV")
     args = parser.parse_args()
+    if args.record and args.record.exists():
+        parser.error(f"轨迹文件已存在：{args.record}")
     model, data = load_scene("lunar")
     rover = data.body("rover")
     control = data.site("control_origin")
@@ -47,6 +87,7 @@ def main() -> None:
     steps = round(CONTROL_DT / model.opt.timestep)
     passed_obstacle = False
     stop_time = None
+    samples = [track_sample(data, control)] if args.record else []
 
     with viewer.launch_passive(model, data) if args.viewer else nullcontext() as window:
         if window:
@@ -55,6 +96,7 @@ def main() -> None:
                 window.cam.distance = 27.0
                 window.cam.azimuth = 90.0
                 window.cam.elevation = -65.0
+                draw_baseline(window.user_scn, BASELINE)
         started = time.monotonic()
         while data.time < 65.0:
             if window and not window.is_running():
@@ -77,6 +119,8 @@ def main() -> None:
                 data.ctrl[steering] = command.steering_angles
                 mujoco.mj_step(model, data, nstep=steps)
                 mujoco.mj_forward(model, data)
+            if samples and data.time - samples[-1][0] >= 0.1 - 1e-8:
+                samples.append(track_sample(data, control))
             for contact in data.contact.geom:
                 if rock_geoms.intersection(contact):
                     raise RuntimeError(f"车辆碰到岩石，X={rover.xpos[0]:.2f} m。")
@@ -98,6 +142,15 @@ def main() -> None:
                 or math.hypot(vx, vy) > 0.02):
             raise RuntimeError(f"绕行未达到目标，停车位姿为 ({x:.2f}, {y:.2f}, {yaw_deg:.2f}°)。")
         print(f"从右侧绕过岩石，未碰撞。停车 X={x:.2f} m，Y={y:.2f} m，航向 {yaw_deg:.2f}°。")
+        if args.record:
+            if data.time > samples[-1][0]:
+                samples.append(track_sample(data, control))
+            args.record.parent.mkdir(parents=True, exist_ok=True)
+            with args.record.open("x", newline="", encoding="utf-8") as file:
+                writer = csv.writer(file, lineterminator="\n")
+                writer.writerow(TRACK_COLUMNS)
+                writer.writerows([f"{value:.6f}" for value in sample] for sample in samples)
+            print(f"已保存轨迹：{args.record}")
         while window and window.is_running():
             window.sync()
             time.sleep(0.05)
