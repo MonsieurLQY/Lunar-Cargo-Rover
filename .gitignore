@@ -18,6 +18,9 @@ outputs/
 /lunar_environment/environments/assets/meshes/previews/
 /lunar_environment/environments/assets/textures/*
 !/lunar_environment/environments/assets/textures/lunar_ground_02_diff_2k.jpg
+!/lunar_environment/environments/assets/textures/png/
+/lunar_environment/environments/assets/textures/png/*
+!/lunar_environment/environments/assets/textures/png/lunar_ground_02_1024.png
 /lunar_environment/environments/research/lunar_references/*.jpg
 /lunar_environment/environments/research/lunar_references/*.png
 /lunar_environment/environments/design/*.png
