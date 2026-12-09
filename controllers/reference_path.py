@@ -204,7 +204,9 @@ class ReferencePath:
         c = np.linalg.norm(p2 - p0)
         if a * b * c < 1e-12:
             return 0.0
-        cross = np.cross(p1 - p0, p2 - p0)
+        edge = p1 - p0
+        diagonal = p2 - p0
+        cross = edge[0] * diagonal[1] - edge[1] * diagonal[0]
         return float(2.0 * cross / (a * b * c))
 
     def progress(self, s: float) -> float:

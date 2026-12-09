@@ -1,6 +1,6 @@
 # 资源来源与许可说明（asset_sources）
 
-> 生成时间：2026-12-08 16:20 UTC  
+> 生成时间：2026-12-09 03:29 UTC  
 > 本文件记录 `assets/` 与 `research/lunar_references/` 中每个资源的原始来源、作者与许可，供组内复核及后续提交使用。
 
 ## 1. 许可汇总
@@ -168,6 +168,24 @@ NASA 影像使用说明：NASA 内容一般不受版权保护，可自由使用�
 ```text
 Lunar rock meshes and regolith textures: Poly Haven (https://polyhaven.com/), CC0 1.0.
 Reference terrain tiles and rover profiles: RILLE (https://github.com/leoask2002/RILLE), MIT.
+Scene textures for MuJoCo are PNG conversions of the CC0 sources above.
 Gravel ground reference textures: ambientCG (https://ambientcg.com/), CC0 1.0.
 Lunar surface reference photographs: NASA Apollo Program, public domain.
 ```
+
+## 8. MuJoCo 场景纹理（PNG 派生，不新增许可义务）
+
+MuJoCo 3.17 的官方 wheel 只接受 PNG 纹理（JPEG 报 `unsupported content type`），因此场景使用下列派生 PNG，源文件仍保留原始 JPG：
+
+| 派生文件 | 来源 | 尺寸 | 大小 |
+| --- | --- | --- | ---: |
+| `assets/textures/png/lunar_ground_02_1024.png` | lunar_ground_02_diff_2k.jpg | 1024 × 1024 | 0.44 MB |
+| `assets/meshes/textures/png/rock_01_diff_512.png` | rock_01_diff.jpg | 512 × 512 | 0.19 MB |
+| `assets/meshes/textures/png/rock_02_diff_512.png` | rock_02_diff.jpg | 512 × 512 | 0.24 MB |
+| `assets/meshes/textures/png/rock_03_diff_512.png` | rock_03_diff.jpg | 512 × 512 | 0.18 MB |
+| `assets/meshes/textures/png/rock_04_diff_512.png` | rock_04_diff.jpg | 512 × 512 | 0.21 MB |
+| `assets/meshes/textures/png/rock_05_diff_512.png` | rock_05_diff.jpg | 512 × 512 | 0.18 MB |
+| `assets/meshes/textures/png/rock_06_diff_512.png` | rock_06_diff.jpg | 512 × 512 | 0.24 MB |
+| `assets/meshes/textures/png/rock_07_diff_512.png` | rock_07_diff.jpg | 512 × 512 | 0.20 MB |
+
+生成命令：`python tools/prepare_mujoco_textures.py`；源纹理均为 CC0（Poly Haven），派生文件沿用 CC0。

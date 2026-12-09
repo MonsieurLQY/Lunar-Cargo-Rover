@@ -164,6 +164,7 @@
       </body>
     </body>
   </worldbody>
+  <include file="../sensors/imu.xml"/>
 
   <!-- Cargo Latch Constraint (Initially Active, Released During Unloading) -->
   <equality>

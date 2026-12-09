@@ -31,7 +31,9 @@
 | `environments/assets/meshes/rock_01..07.obj` + `.mtl` + `textures/` | 三维岩石网格（Poly Haven CC0，glTF→OBJ） | 7 个模型 / ≈8 MB |
 | `environments/assets/reference/riLLE_terrain_demo/` | RILLE 合成地形瓦片 + rover profiles（MIT，MJCF 导入测试用，非正式场景） | 5 文件 / ≈0.3 MB |
 | `environments/flat.xml`、`rocks.xml`、`scene_rover_lunar.xml` | 按 `models/rover.xml` 拼合的月面场景：水平地面 + 44 块岩石 + 低太阳角光照（`flat.xml` 已被 rover.xml include） | 3 / ≈40 KB |
-| `environments/MJCF_INTEGRATION.md` | 与机器人模型拼场景的三种用法、起点 qpos、参数表 | 1 |
+| `environments/MJCF_INTEGRATION.md` | 与机器人模型拼场景的三种用法、起点 qpos、参数表、运行时验证结果 | 1 |
+| `environments/scene_physics_check.xml` | 去掉外观 STL 的物理验证场景（MuJoCo 3.17.0 编译/仿真通过） | 1 |
+| `environments/assets/*/png/` | 场景用 PNG 纹理（MuJoCo wheel 不支持 JPEG） | 8 |
 | `environments/assets/meshes/original/gltf/` | 原始 glTF 包（可再导出 STL/FBX/Blender） | 7 包 / ≈12 MB |
 | `environments/assets/meshes/previews/` | 每个岩石三视角预览图 | 7 张 |
 | `environments/assets/textures/` | 月壤与碎石纹理（Diffuse / Normal / Roughness） | 20 个文件 / ≈20 MB |
@@ -50,7 +52,9 @@
 | `environments/design/asset_sources.md` | 逐资源来源、作者、许可 | 1 |
 | `environments/design/asset_validation.md` | 网格封闭性/索引/贴图/照片解码检查 | 1 |
 | `environments/design/README.md` | 布局设计说明、MJCF 用法、实验工况建议 | 1 |
-| `tools/*.py` | 全部资源下载、转换、渲染、布局、清单生成脚本（可复现） | 9 |
+| `tools/*.py` | 全部资源下载、转换、渲染、布局、清单、MJCF 生成与 MuJoCo 验证脚本（可复现） | 12 |
+| `tools/open_scene.ps1` / `.bat` | 一键打开 MuJoCo 查看器（自动选择场景/解释器） | 2 |
+| `docs/如何打开MuJoCo场景.md` | 手动打开、检查清单、快捷键与常见问题 | 1 |
 | `docs/第13周月面环境汇报.pptx`、`docs/第13周汇报.md` | 本周汇报材料 | 2 |
 
 `environments/` 合计 ≈ **53 MB**（已控制：只下载 1K/2K 纹理与低面数网格，未上传素材整包）。
@@ -104,7 +108,7 @@
 2. **场景尺寸**：30 × 20 m 为建议值，待组长按正式机器人尺寸确认。
 3. **岩石碰撞体**：`rock_01` 为摄影测量网格，存在内部重叠面，建议用 `convex="true"` 或简化后再做碰撞。
 4. **远景背景**：`assets/backgrounds/` 为空，远景山体建议用 skybox（见 `research/lunar_environment.md` §6）。
-5. **MJCF 已提供初版，但未在 MuJoCo 中运行验证**：`environments/scene_rover_lunar.xml` 由脚本合并机器人、传感器与场景生成，结构检查（`design/scene_xml_check.md`）通过；本机 PyPI 不可达，未能安装 `mujoco` 做编译/仿真验证，请组长在有 MuJoCo 的机器上先跑一次 `python -m mujoco.viewer --mjcf=environments/scene_rover_lunar.xml`。
+5. **MJCF 已在 MuJoCo 3.17.0 中完成运行时验证**（`design/mujoco_validation.md`）：`scene_physics_check.xml` 编译通过，nq=26 / nu=12，静置稳定、直线行驶 1.45 m/5 s、两个 LiDAR 高度均有射线命中。完整场景 `scene_rover_lunar.xml` 仍需 `models/assets/*.stl` 外观网格；本工作区缺少这些文件，因此未编译完整场景（物理与传感器部分已完全验证）。
 
 ---
 
@@ -154,6 +158,14 @@ python tools/make_scene_layout.py
 python tools/make_lidar_figure.py
 python tools/make_catalog.py
 python tools/make_report_pptx.py
+
+# 场景与运行时验证（需要 MuJoCo；本机装在 _deps，不纳入仓库）
+python -m pip install --target _deps mujoco==3.17.0
+set PYTHONPATH=%CD%\_deps
+python tools/prepare_mujoco_textures.py
+python tools/build_scene_xml.py --rover models/rover.xml --mounts sensors/mounts.xml
+python tools/validate_scene_mujoco.py
+python tools/check_scene_xml.py
 ```
 
 脚本会重新生成 `environments/` 下的全部资源与图件（下载需联网；布局使用固定随机种子可完全复现）。

@@ -1,0 +1,62 @@
+<mujocoinclude>
+  <!-- 岩石 assets：纹理/材质/每块岩石的缩放网格（由 rock_layout.json 生成） -->
+  <texture name="rock_01_tex" type="2d" file="assets/meshes/textures/png/rock_01_diff_512.png"/>
+  <material name="rock_01_mat" texture="rock_01_tex" specular="0.03" shininess="0.03" reflectance="0.0"/>
+  <texture name="rock_02_tex" type="2d" file="assets/meshes/textures/png/rock_02_diff_512.png"/>
+  <material name="rock_02_mat" texture="rock_02_tex" specular="0.03" shininess="0.03" reflectance="0.0"/>
+  <texture name="rock_03_tex" type="2d" file="assets/meshes/textures/png/rock_03_diff_512.png"/>
+  <material name="rock_03_mat" texture="rock_03_tex" specular="0.03" shininess="0.03" reflectance="0.0"/>
+  <texture name="rock_04_tex" type="2d" file="assets/meshes/textures/png/rock_04_diff_512.png"/>
+  <material name="rock_04_mat" texture="rock_04_tex" specular="0.03" shininess="0.03" reflectance="0.0"/>
+  <texture name="rock_05_tex" type="2d" file="assets/meshes/textures/png/rock_05_diff_512.png"/>
+  <material name="rock_05_mat" texture="rock_05_tex" specular="0.03" shininess="0.03" reflectance="0.0"/>
+  <texture name="rock_06_tex" type="2d" file="assets/meshes/textures/png/rock_06_diff_512.png"/>
+  <material name="rock_06_mat" texture="rock_06_tex" specular="0.03" shininess="0.03" reflectance="0.0"/>
+  <texture name="rock_07_tex" type="2d" file="assets/meshes/textures/png/rock_07_diff_512.png"/>
+  <material name="rock_07_mat" texture="rock_07_tex" specular="0.03" shininess="0.03" reflectance="0.0"/>
+  <mesh name="R01_mesh" file="assets/meshes/rock_02.obj" scale="9.838 11.168 9.423"/>
+  <mesh name="R02_mesh" file="assets/meshes/rock_02.obj" scale="8.437 10.323 8.39"/>
+  <mesh name="R03_mesh" file="assets/meshes/rock_05.obj" scale="23.153 26.117 22.837"/>
+  <mesh name="R04_mesh" file="assets/meshes/rock_02.obj" scale="6.1 8.866 7.447"/>
+  <mesh name="R05_mesh" file="assets/meshes/rock_05.obj" scale="24.679 22.626 20.478"/>
+  <mesh name="R06_mesh" file="assets/meshes/rock_02.obj" scale="6.01 9.247 7.301"/>
+  <mesh name="R07_mesh" file="assets/meshes/rock_02.obj" scale="6.425 7.275 7.116"/>
+  <mesh name="R08_mesh" file="assets/meshes/rock_01.obj" scale="15.414 22.694 18.229"/>
+  <mesh name="R09_mesh" file="assets/meshes/rock_02.obj" scale="7.501 5.914 6.565"/>
+  <mesh name="R10_mesh" file="assets/meshes/rock_02.obj" scale="8.016 6.429 6.5"/>
+  <mesh name="R11_mesh" file="assets/meshes/rock_05.obj" scale="13.766 12.054 12.055"/>
+  <mesh name="R12_mesh" file="assets/meshes/rock_03.obj" scale="12.496 12.607 14.498"/>
+  <mesh name="R13_mesh" file="assets/meshes/rock_06.obj" scale="16.465 15.264 14.788"/>
+  <mesh name="R14_mesh" file="assets/meshes/rock_02.obj" scale="4.283 3.916 3.994"/>
+  <mesh name="R15_mesh" file="assets/meshes/rock_05.obj" scale="9.72 11.989 10.742"/>
+  <mesh name="R16_mesh" file="assets/meshes/rock_05.obj" scale="10.386 11.499 10.658"/>
+  <mesh name="R17_mesh" file="assets/meshes/rock_06.obj" scale="11.54 12.773 13.424"/>
+  <mesh name="R18_mesh" file="assets/meshes/rock_07.obj" scale="10.556 12.585 12.198"/>
+  <mesh name="R19_mesh" file="assets/meshes/rock_03.obj" scale="10.725 13.119 12.579"/>
+  <mesh name="R20_mesh" file="assets/meshes/rock_05.obj" scale="9.875 9.676 9.932"/>
+  <mesh name="R21_mesh" file="assets/meshes/rock_02.obj" scale="3.1 2.735 2.941"/>
+  <mesh name="R22_mesh" file="assets/meshes/rock_04.obj" scale="11.169 9.997 10.399"/>
+  <mesh name="R23_mesh" file="assets/meshes/rock_04.obj" scale="8.809 10.492 10.301"/>
+  <mesh name="R24_mesh" file="assets/meshes/rock_02.obj" scale="2.939 3.03 2.659"/>
+  <mesh name="R25_mesh" file="assets/meshes/rock_07.obj" scale="8.032 9.488 8.49"/>
+  <mesh name="R26_mesh" file="assets/meshes/rock_03.obj" scale="8.063 7.4 8.665"/>
+  <mesh name="R27_mesh" file="assets/meshes/rock_05.obj" scale="3.432 3.448 3.17"/>
+  <mesh name="R28_mesh" file="assets/meshes/rock_06.obj" scale="3.481 4.651 4.064"/>
+  <mesh name="R29_mesh" file="assets/meshes/rock_06.obj" scale="3.502 3.385 3.755"/>
+  <mesh name="R30_mesh" file="assets/meshes/rock_03.obj" scale="3.367 3.211 3.451"/>
+  <mesh name="R31_mesh" file="assets/meshes/rock_06.obj" scale="3.681 3.807 3.513"/>
+  <mesh name="R32_mesh" file="assets/meshes/rock_03.obj" scale="3.653 3.334 3.181"/>
+  <mesh name="R33_mesh" file="assets/meshes/rock_07.obj" scale="3.104 3.082 2.984"/>
+  <mesh name="R34_mesh" file="assets/meshes/rock_06.obj" scale="3.2 3.366 3.177"/>
+  <mesh name="R35_mesh" file="assets/meshes/rock_05.obj" scale="2.372 2.05 2.274"/>
+  <mesh name="R36_mesh" file="assets/meshes/rock_07.obj" scale="2.443 2.515 2.73"/>
+  <mesh name="R37_mesh" file="assets/meshes/rock_05.obj" scale="2.143 2.335 2.235"/>
+  <mesh name="R38_mesh" file="assets/meshes/rock_03.obj" scale="2.658 2.614 2.799"/>
+  <mesh name="R39_mesh" file="assets/meshes/rock_06.obj" scale="2.738 2.933 2.967"/>
+  <mesh name="R40_mesh" file="assets/meshes/rock_03.obj" scale="2.427 2.519 2.442"/>
+  <mesh name="R41_mesh" file="assets/meshes/rock_03.obj" scale="1.977 2.476 2.199"/>
+  <mesh name="R42_mesh" file="assets/meshes/rock_06.obj" scale="2.135 2.555 2.316"/>
+  <mesh name="R43_mesh" file="assets/meshes/rock_03.obj" scale="1.936 2.304 2.155"/>
+  <mesh name="R44_mesh" file="assets/meshes/rock_05.obj" scale="1.53 1.829 1.679"/>
+  <mesh name="R45_mesh" file="assets/meshes/rock_02.obj" scale="9.838 11.168 9.423"/>
+</mujocoinclude>

@@ -56,8 +56,9 @@
     <material name="regolith_mat" texture="regolith" texrepeat="8 6" texuniform="false"
               reflectance="0.03" specular="0.02" shininess="0.02"/>
 
-    <!-- 岩石：OBJ 为 Z-up、米制；scale 取 design/rock_layout.csv -->
-    <mesh name="rock_02_mesh" file="rock_02.obj"/>
+    <!-- 岩石：OBJ 为 Z-up、米制。MuJoCo 的 scale 只能写在 <mesh> 上，
+         所以同一网格的不同尺寸要各建一个 mesh（scene_rover_lunar.xml 即如此生成） -->
+    <mesh name="rock_02_mesh" file="assets/meshes/rock_02.obj" scale="6.879 6.514 6.164"/>
     <texture name="rock_02_tex" type="2d" file="../assets/meshes/textures/rock_02_diff.jpg"/>
     <material name="rock_02_mat" texture="rock_02_tex" specular="0.03" shininess="0.03"
               reflectance="0.0"/>
@@ -76,7 +77,6 @@
     <!-- 岩石（示例：R02，完整 44 块请从 design/rock_layout.csv 生成） -->
     <body name="rock_R02" pos="8.08 16.15 0" euler="0 0 162.4">
       <geom type="mesh" mesh="rock_02_mesh" material="rock_02_mat"
-            scale="6.879 6.514 6.164"
             friction="0.9 0.005 0.0001" contype="1" conaffinity="1"/>
     </body>
   </worldbody>

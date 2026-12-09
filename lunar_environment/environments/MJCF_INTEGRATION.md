@@ -37,12 +37,13 @@
 | `environments/flat.xml` | 30 × 20 m 水平地面（`material="regolith"`）+ 13° 低太阳角平行光 | **`rover.xml` 已经 include 它**（`<include file="../environments/flat.xml"/>`），放进去即可让机械模型跑在月面平地上 |
 | `environments/rocks.xml` | 44 块岩石的 `<body>/<geom>` 片段（不含 asset） | 想保持 `rover.xml` 结构、只加岩石时使用（需先补 asset，见 §3-C） |
 | `environments/scene_rover_lunar.xml` | **自包含完整场景**：机器人 + 传感器 site + 月壤地面 + 44 块岩石 + 太阳 + 纯黑天空 + 月壤材质 | 直接打开/仿真（推荐），由脚本生成，机械模型更新后重跑脚本即可 |
+| `environments/scene_physics_check.xml` | 同上，但去掉机器人 5 个外观 STL 网格（碰撞/关节/执行器/LiDAR 不变） | 在没有 `models/assets/*.stl` 的机器上做物理与 LiDAR 验证 |
 
 生成命令（在仓库根目录执行）：
 
 ```bash
-python tools/build_scene_xml.py --rover models/rover.xml --mounts sensors/mounts.xml
-python tools/check_scene_xml.py
+python lunar_environment/tools/build_scene_xml.py --rover models/rover.xml --mounts sensors/mounts.xml
+python lunar_environment/tools/check_scene_xml.py
 ```
 
 ---
@@ -63,23 +64,37 @@ python -m mujoco.viewer --mjcf=models/rover.xml
 ### B. 用完整月面场景（推荐）
 
 ```bash
-python -m mujoco.viewer --mjcf=environments/scene_rover_lunar.xml
+python -m scripts.run_demo --scene lunar --viewer
 ```
 
-`scene_rover_lunar.xml` 已把 `sensors/mounts.xml` 内联进来，不依赖外部 include；
-机器人 STL 网格仍引用 `../models/assets/*.stl`（组长维护），岩石与纹理引用 `environments/assets/`。
+**本机一键打开**：双击 `tools\open_scene.bat`，或在根目录执行
+`powershell -ExecutionPolicy Bypass -File tools\open_scene.ps1`。
+脚本会自动选择场景（有 STL 用完整版，没有则用物理验证版）并设置 `_deps` 的
+`PYTHONPATH`；详细操作与检查清单见 [`docs/如何打开MuJoCo场景.md`](../docs/如何打开MuJoCo场景.md)。
 
-启动位姿（布局图的起点 `S = (3.0, 10.0)`）：
+`scene_rover_lunar.xml` 已内联 `sensors/mounts.xml` 与 `sensors/imu.xml`，不依赖外部 include；
+机器人 STL 网格仍引用 `../../models/assets/*.stl`（仓库根目录下的机械外观网格），岩石与纹理引用 `environments/assets/`。
+
+启动位姿（布局图的起点 `S = (3.0, 10.0)`）。**注意 qpos 顺序不是“rover 后紧跟 cargo”**：
+MuJoCo 按模型树顺序排列关节，本场景实际为
+`rover_pose(0–6) → 2 个转向(7–8) → 6 个车轮(9–14) → cargo_pose(15–21) → 4 条支腿(22–25)`。
+因此请按关节名取地址，不要硬编码下标：
 
 ```python
 import mujoco
 model = mujoco.MjModel.from_xml_path("environments/scene_rover_lunar.xml")
 data = mujoco.MjData(model)
-# qpos 顺序：rover_pose(7) + cargo_pose(7) + 6 轮 + 2 转向 + 4 支腿
-data.qpos[0:3] = [3.0, 10.0, 0.32]    # rover 世界位置
-data.qpos[3:7] = [1, 0, 0, 0]          # rover 姿态（w x y z，yaw = 0）
-data.qpos[7:10] = [2.75, 10.0, 0.78]   # cargo（车体 −0.25 m 偏移）
-data.qpos[10:14] = [1, 0, 0, 0]
+
+def free_qpos(name):
+    jid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, name)
+    return int(model.jnt_qposadr[jid])
+
+a = free_qpos("rover_pose")          # = 0
+data.qpos[a:a + 3] = [3.0, 10.0, 0.32]
+data.qpos[a + 3:a + 7] = [1, 0, 0, 0]        # w x y z, yaw = 0
+b = free_qpos("cargo_pose")          # = 15
+data.qpos[b:b + 3] = [2.75, 10.0, 0.78]
+data.qpos[b + 3:b + 7] = [1, 0, 0, 0]
 mujoco.mj_forward(model, data)
 ```
 
@@ -103,7 +118,7 @@ mujoco.mj_forward(model, data)
 <!-- … rock_02…07 同理 … -->
 ```
 
-2. 在 `<worldbody>` 中 `flat.xml` 的 include 后面加一行：
+2. 在 `<worldbody>` 中 `flat.xml` 的 include 后面加一行（岩石的 asset 片段用 `rocks_assets.xml`）：
 
 ```xml
 <include file="../environments/rocks.xml"/>
@@ -114,6 +129,8 @@ mujoco.mj_forward(model, data)
 ---
 
 ## 4. 场景与岩石参数如何对应
+
+当前演示在车头正前方的 `(15.0, 10.0) m` 新增大岩石 `R45`，高度约 1.90 m，高过车顶 LiDAR 的 1.125 m 扫描面。原布局的走廊净空不适用于这块演示障碍。
 
 | 设计值 | 场景中的体现 |
 | --- | --- |
@@ -129,19 +146,29 @@ mujoco.mj_forward(model, data)
 
 ## 5. 检查与已知限制
 
-`python tools/check_scene_xml.py` 会生成 `design/scene_xml_check.md`，当前结果：
+`python lunar_environment/tools/check_scene_xml.py` 会生成 `design/scene_xml_check.md`（结构级检查：XML 合法、无残留 include、无重名、引用文件存在、起点净距 ≥ 0.25 m）。
 
-- XML 结构合法、无残留 `<include>`、无重名元素；
-- 场景内引用的纹理/岩石网格文件全部存在；机器人 STL 作为**外部引用**指向 `../models/assets/`（需与仓库同目录）；
-- 起点处所有岩石与装载包络（1.79 × 1.57 m）的最小净距 ≥ 0.25 m。
+**运行时验证**（`tools/validate_scene_mujoco.py`，结果见 [`design/mujoco_validation.md`](design/mujoco_validation.md)）：
+在 MuJoCo **3.17.0** 中编译 `scene_physics_check.xml` 并仿真通过：
 
-**限制**：本机无法从 PyPI 安装 `mujoco`（网络/沙箱限制），因此**未做 MuJoCo 运行时编译与仿真验证**。
-在装有 MuJoCo 的机器上请先执行：
+| 项 | 结果 |
+| --- | --- |
+| 模型规模 | nbody 59 / ngeom 68 / nmesh 44 / nq **26** / nu **12**（与期望一致） |
+| 静置 2 s | 高度 0.320 m → 0.320 m（下沉 < 0.1 mm），roll/pitch ≈ 0°，14 个接触 |
+| 直线行驶 5 s（0.3 m/s） | 前进 **1.45 m**（0.29 m/s），横向漂移 < 0.1 cm，航向变化 ≈ 0° |
+| LiDAR 射线（360 线） | 车顶 1.125 m：53 / 111 / 94 条命中（起点/中段/终点前），最近 4.35–5.84 m；车尾 0.390 m：78 / 146 / 109 条命中，最近 4.41–4.74 m |
+
+**仍然限制**：
+
+* 环境组交付报告验证了 `scene_physics_check.xml`。当前仓库已提供 STL，完整场景也已通过编译、直行与货舱锁定检查；
+* 本机 MuJoCo wheel 未提供 `Renderer`（无 OpenGL），**离屏渲染不可用**，画面请在桌面端 `mujoco.viewer` 中查看；
+* MuJoCo 3.17 的 wheel 只接受 PNG 纹理（JPEG 报 `unsupported content type`），所以场景纹理是
+  `assets/textures/png/` 与 `assets/meshes/textures/png/` 下的 PNG（由 `tools/prepare_mujoco_textures.py` 生成）。
+
+在装有完整模型与 MuJoCo 的机器上：
 
 ```bash
-python -c "import mujoco; m = mujoco.MjModel.from_xml_path('environments/scene_rover_lunar.xml'); print(m.nbody, m.ngeom, m.nq, m.nu)"
-python -m mujoco.viewer --mjcf=environments/scene_rover_lunar.xml
+python -m scripts.run_demo --scene lunar --viewer
 ```
 
-预期：`nq = 26`（2×7 自由关节 + 12 个关节量）、`nu = 12`（6 驱动 + 2 转向 + 4 支腿）；
 若报 `unknown attribute` / `expecting element`，优先检查 MuJoCo 版本（建议 ≥ 3.1）与 `<visual>` 子元素顺序。

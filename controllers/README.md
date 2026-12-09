@@ -55,8 +55,8 @@ speeds, angles = cmd.wheel_speeds, cmd.steering_angles
 写入 MuJoCo 执行器时按名称匹配（不依赖固定编号）：
 
 ```python
-model.actuator("drive_left_front").ctrl = speeds[0]
-model.actuator("turn_left_front").ctrl  = angles[0]
+data.ctrl[model.actuator("drive_left_front").id] = speeds[0]
+data.ctrl[model.actuator("steer_act_left_front").id] = angles[0]
 ```
 
 ## 5. 参数来源

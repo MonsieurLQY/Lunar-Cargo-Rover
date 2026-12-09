@@ -1,0 +1,41 @@
+{
+  "mujoco": "3.17.0",
+  "scene": "environments/scene_physics_check.xml",
+  "fallback_reason": "ValueError: Error: Error opening file '../models/assets/steering.stl'",
+  "nbody": 59,
+  "ngeom": 68,
+  "nmesh": 44,
+  "nq": 26,
+  "nu": 12,
+  "nq_ok": true,
+  "settle_z": 0.32,
+  "sink_mm": 0.04,
+  "travel_m": 1.45,
+  "drift_cm": -0.0,
+  "yaw_deg": -0.0,
+  "contacts": 14,
+  "lidar": [
+    {
+      "pose": "起点 (3.0, 10.0)",
+      "roof_hits": 53,
+      "roof_min": 5.84,
+      "rear_hits": 78,
+      "rear_min": 4.74
+    },
+    {
+      "pose": "路径中段 (15.0, 9.35)",
+      "roof_hits": 111,
+      "roof_min": 4.35,
+      "rear_hits": 146,
+      "rear_min": 4.49
+    },
+    {
+      "pose": "终点前 (25.0, 10.0)",
+      "roof_hits": 94,
+      "roof_min": 5.04,
+      "rear_hits": 109,
+      "rear_min": 4.41
+    }
+  ],
+  "render": false
+}

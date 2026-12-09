@@ -45,15 +45,15 @@
     ]
   },
   "counts": {
-    "rocks_total": 44,
-    "large": 10,
+    "rocks_total": 45,
+    "large": 11,
     "medium": 16,
     "small": 18,
     "pebbles": 61
   },
   "lidar_features": {
-    "roof_1p125m": 10,
-    "rear_0p39m": 26
+    "roof_1p125m": 11,
+    "rear_0p39m": 27
   },
   "rover_model": {
     "file": "models/rover.xml",
@@ -729,6 +729,21 @@
       "id": "R44",
       "role": "视觉装饰",
       "lat": 7.63
+    },
+    {
+      "mesh": "rock_02",
+      "x": 15.0,
+      "y": 10.0,
+      "yaw_deg": 100.4,
+      "sx": 9.838,
+      "sy": 11.168,
+      "sz": 9.423,
+      "height_m": 1.903,
+      "kind": "large",
+      "radius": 1.4598074655026727,
+      "id": "R45",
+      "role": "车头正前方的演示障碍",
+      "lat": 0.65
     }
   ],
   "pebbles": [

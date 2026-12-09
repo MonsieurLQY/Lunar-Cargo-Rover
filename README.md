@@ -13,9 +13,24 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m scripts.run_demo
+python -m scripts.run_demo --scene lunar
 ```
 
-Windows PowerShell 使用 `.venv\Scripts\Activate.ps1` 激活环境。`python -m scripts.run_demo --viewer` 可打开 MuJoCo 窗口；macOS 下使用 `mjpython -m scripts.run_demo --viewer`。默认以无界面模式检查车体运动、货舱固定和模型命名。
+Windows PowerShell 使用 `.venv\Scripts\Activate.ps1` 激活环境。默认在平地无界面检查车体直行、货舱固定和传感器接口。`--scene lunar` 从岩石布局的设计起点运行同一检查。加 `--viewer` 可打开 MuJoCo 窗口，macOS 下用 `mjpython` 替代 `python`。
+
+观看车辆从大岩石右侧绕过的演示：
+
+```sh
+python -m scripts.run_bypass --viewer
+```
+
+车辆先沿 +X 直行，再向右平移约 2.8 m，恢复 +X 航向后在 X 约 24 m 停车。去掉 `--viewer` 可无界面验证。该演示使用仿真位姿跟踪预设路线。
+
+修改机械模型、传感器安装位或岩石布局后，在仓库根目录重新生成月面场景：
+
+```sh
+python lunar_environment/tools/build_scene_xml.py --rover models/rover.xml --mounts sensors/mounts.xml
+```
 
 ## 架构
 

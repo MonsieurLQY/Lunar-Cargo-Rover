@@ -134,7 +134,7 @@ environments/
 | --- | --- |
 | 场景范围 | 30 m (X) × 20 m (Y)，水平地面 Z = 0（**物理碰撞面为平面，不作起伏**） |
 | 机器人 | 按 `models/rover.xml`：车体 **1.72 × 1.11 × 1.04 m**，装载包络 **1.79 × 1.57 × 1.12 m**，轮半径 0.22 m、6 轮、轴距 1.30 m |
-| 机器人起点 S | (3.0, 10.0)，yaw = 0°（车头 +X）；对应 `rover_pose` qpos = `[3.0, 10.0, 0.32, 1, 0, 0, 0]`，货舱 `[2.75, 10.0, 0.78]` |
+| 机器人起点 S | (3.0, 10.0)，yaw = 0°（车头 +X）；`rover_pose` 地址 0、货舱 `cargo_pose` 地址 **15**（不是紧接 rover，见 MJCF_INTEGRATION §3-B） |
 | 货运终点 G | (27.0, 10.0)，交付区半径 2 m |
 | 标准行驶路线 | 通过 5 个航点的平滑曲线，长度 ≈ 24.6 m；标准行驶区域半宽 1.5 m |
 | 回轨实验空间 | 路径中心线两侧各 3.2 m 净空（可横向偏离 2 m 以上并回轨） |
@@ -161,9 +161,13 @@ environments/
 | `flat.xml` | `models/rover.xml` 已经 `<include file="../environments/flat.xml"/>`，放进去即可跑水平月面 + 低太阳角平行光 |
 | `rocks.xml` | 44 块岩石的 `<body>/<geom>` 片段（需在 asset 中注册 7 个岩石网格） |
 | `scene_rover_lunar.xml` | 自包含完整场景（机器人 + 传感器 site + 月壤地面 + 44 块岩石 + 太阳 + 纯黑天空），直接仿真 |
+| `scene_physics_check.xml` | 同上但去掉机器人外观 STL（用于无 `models/assets` 时的物理/LiDAR 验证，已实测通过） |
+| `tools/open_scene.ps1` / `.bat` | 一键打开查看器（自动选场景、自动设 `_deps`），用法见 [`docs/如何打开MuJoCo场景.md`](../docs/如何打开MuJoCo场景.md) |
 
 ```bash
+# 手动打开查看器（Windows 一键）：tools\open_scene.bat
 python -m mujoco.viewer --mjcf=environments/scene_rover_lunar.xml
+python tools/validate_scene_mujoco.py     # 运行时验证（见 design/mujoco_validation.md）
 python tools/build_scene_xml.py --rover models/rover.xml --mounts sensors/mounts.xml   # 机械模型更新后重生成
 python tools/check_scene_xml.py                                                        # 结构检查
 ```
@@ -252,11 +256,11 @@ Reference terrain tiles and rover profiles: RILLE (https://github.com/leoask2002
 | --- | ---: | --- |
 | `assets/meshes/*.obj` + MTL + 贴图 | ≈ 8 MB | 7 个 OBJ（0.3–1.8 MB）与 7 张 1K 漫反射贴图 |
 | `assets/meshes/original/gltf/` | ≈ 12 MB | 原始 glTF 包（可再导出 STL/FBX/Blender） |
-| `assets/textures/` | ≈ 20 MB | 6 张 2K Diffuse + 1K Normal/Rough + 2 张 1K 碎石 |
+| `assets/textures/` | ≈ 20.5 MB | 6 张 2K Diffuse + 1K Normal/Rough + 2 张 1K 碎石 + 场景用 PNG |
 | `research/lunar_references/` | ≈ 4.6 MB | 10 张 1600 px 参考照片 |
 | `design/` | ≈ 5 MB | 布局图、预览图、清单 |
 | `assets/reference/riLLE_terrain_demo/` | ≈ 0.3 MB | RILLE 2 片合成地形瓦片 + rover profiles（MIT，测试用） |
-| **合计** | **≈ 53 MB** | 未下载 4K/8K 纹理，未上传整包素材库 |
+| **合计** | **≈ 55 MB** | 未下载 4K/8K 纹理，未上传整包素材库 |
 
 如需进一步瘦身：删除 `assets/meshes/original/gltf/*/textures/`（保留 `.gltf` + `.bin` 仍可再导出网格），
 或删除不建议使用的 `*_norm_1k.jpg`。
@@ -268,6 +272,7 @@ Reference terrain tiles and rover profiles: RILLE (https://github.com/leoask2002
 | 事项 | 现状 | 需要谁 |
 | --- | --- | --- |
 | LiDAR 安装高度确认 | 已按 `models/rover.xml` + `sensors/mounts.xml`：车顶 1.125 m、车尾 0.390 m、前下 1.070 m；岩石分级已对齐 | 传感器负责人复核 |
+| 运行时验证 | MuJoCo 3.17.0 编译/静置/直线行驶/LiDAR 射线全部通过（`design/mujoco_validation.md`）；完整场景待补 `models/assets/*.stl` 后复跑 | 组长 |
 | 场景尺寸/比例 | 暂定 30 × 20 m，岩石按 0.42–1.55 m 高度分层 | 组长按机器人尺寸确认 |
 | MJCF 编写与网格导入 | 本周不提供 MJCF；OBJ 已就绪，`rock_layout.csv` 可直接生成 | 组长 |
 | 物理参数 | 建议地面 `friction="1.3 0.005 0.0001"`（与 `sensors/config.yaml` 一致） | 组长 |

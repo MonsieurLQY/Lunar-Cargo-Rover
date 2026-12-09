@@ -12,7 +12,10 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from kinematics import VehicleParams, wrap_to_pi
+if __package__:
+    from .kinematics import VehicleParams, wrap_to_pi
+else:
+    from kinematics import VehicleParams, wrap_to_pi
 
 EPS_V = 1e-6
 

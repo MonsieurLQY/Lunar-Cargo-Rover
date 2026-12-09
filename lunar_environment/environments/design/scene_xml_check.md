@@ -13,7 +13,7 @@
 | --- | ---: |
 | body | 58 |
 | geom | 84 |
-| mesh | 12 |
+| mesh | 49 |
 | texture | 9 |
 | material | 8 |
 | light | 1 |
@@ -25,8 +25,5 @@
 ## 检查说明
 
 - 该检查为**结构级**检查（XML 解析、文件引用、几何净距）；
-- 本机 PyPI 不可达，`mujoco` 包未能安装，因此**未做 MuJoCo 运行时编译/仿真验证**；
-- 在装有 MuJoCo 的机器上建议执行：
-  ```bash
-  python -c "import mujoco; m=mujoco.MjModel.from_xml_path('environments/scene_rover_lunar.xml'); print(m.nbody, m.ngeom, m.nq)"
-  ```
+- **运行时编译与仿真验证**见 [`mujoco_validation.md`](mujoco_validation.md)（MuJoCo 3.17.0，`scene_physics_check.xml`，nq=26 / nu=12，静置与直线行驶稳定，LiDAR 射线命中正常）；
+- 完整场景 `scene_rover_lunar.xml` 需要 `models/assets/*.stl` 外观网格才能编译（组长提供），物理验证版 `scene_physics_check.xml` 去掉这些外观网格但保留全部碰撞/关节/执行器。

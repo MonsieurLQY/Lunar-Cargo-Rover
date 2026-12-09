@@ -218,8 +218,8 @@ def main() -> int:
         para(tf, title, 19, True, col, first=True)
         para(tf, body, 14, False, DIM, space_before=6)
     tf = textbox(s, 0.62, 5.36, 12.0, 1.4)
-    para(tf, "已按 models/rover.xml 提供可运行的月面场景（flat.xml / rocks.xml / scene_rover_lunar.xml），"
-                    "机械模型与传感器 site 均无需改动即可加载。", 16, False, INK, first=True)
+    para(tf, "已按 models/rover.xml 提供可运行月面场景，并在 MuJoCo 3.17.0 中完成编译、静置、"
+                    "直线行驶与 LiDAR 射线验证（nq=26 / nu=12）。", 16, False, INK, first=True)
     para(tf, "交付目录：environments/ ｜ 复现脚本：tools/ ｜ PR 说明：PULL_REQUEST.md", 15,
          False, DIM, space_before=6)
 
@@ -393,6 +393,29 @@ def main() -> int:
     para(tf, "许可核查", 16, True, AMBER, first=True)
     para(tf, "· 全部为 CC0 或公共领域，可修改、可再分发", 13.5, False, INK, space_before=6)
     para(tf, "· 未采用 Sketchfab 等需逐件核查许可的资源", 13.5, False, INK, space_before=4)
+
+    # --------------------------------------------- 10.5 runtime validation
+    s = blank(prs)
+    header(s, "Runtime", "MuJoCo 运行时验证：编译、行驶与 LiDAR 射线")
+    data = [
+        ["验证项", "结果"],
+        ["编译规模", "nbody 59 / ngeom 68 / nmesh 44 / nq 26 / nu 12"],
+        ["静置 2 s（零控制）", "高度 0.320 → 0.320 m（下沉 < 0.1 mm），roll/pitch ≈ 0°，14 个接触"],
+        ["直行 5 s（6 轮 0.3 m/s）", "前进 1.45 m（0.29 m/s），横向漂移 < 0.1 cm，航向变化 ≈ 0°"],
+        ["车顶 LiDAR 1.125 m", "起点/中段/终点前命中 53 / 111 / 94 条，最近 4.35–5.84 m"],
+        ["车尾 LiDAR 0.390 m", "命中 78 / 146 / 109 条，最近 4.41–4.74 m"],
+    ]
+    table(s, 0.62, 1.55, 7.55, data, [2.25, 5.3], size=12.5, header_size=13)
+    tf = textbox(s, 8.45, 1.55, 4.4, 5.4)
+    para(tf, "验证方式与限制", 16, True, CYAN, first=True)
+    for txt in ["MuJoCo 3.17.0；验证版 scene_physics_check.xml（去掉外观 STL，碰撞/关节/执行器/LiDAR 与完整场景一致）",
+                "完整场景仍需 models/assets/*.stl（组长提供），本工作区缺少，未编译完整场景",
+                "该 wheel 无 Renderer（无 OpenGL），离屏渲染不可用，画面请用桌面端 viewer",
+                "该 wheel 只接受 PNG 纹理（JPEG 报 unsupported content type），已生成 PNG 场景纹理",
+                "未改动的 models/rover.xml + flat.xml（去外观网格副本）同样编译通过、静置 0.320 m 稳定",
+                "复跑：prepare_mujoco_textures → build_scene_xml → validate_scene_mujoco"]:
+        para(tf, "· " + txt, 12.5, False, INK, space_before=9)
+    para(tf, "结果文件：design/mujoco_validation.md", 11.5, False, DIM, space_before=12)
 
     # ------------------------------------------------------- 11 progress/risk
     s = blank(prs)

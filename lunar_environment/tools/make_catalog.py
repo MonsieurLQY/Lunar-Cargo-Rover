@@ -393,9 +393,29 @@ def main() -> int:
            "```text",
            "Lunar rock meshes and regolith textures: Poly Haven (https://polyhaven.com/), CC0 1.0.",
            "Reference terrain tiles and rover profiles: RILLE (https://github.com/leoask2002/RILLE), MIT.",
+           "Scene textures for MuJoCo are PNG conversions of the CC0 sources above.",
            "Gravel ground reference textures: ambientCG (https://ambientcg.com/), CC0 1.0.",
            "Lunar surface reference photographs: NASA Apollo Program, public domain.",
            "```", ""]
+    md += ["## 8. MuJoCo 场景纹理（PNG 派生，不新增许可义务）", "",
+           "MuJoCo 3.17 的官方 wheel 只接受 PNG 纹理（JPEG 报 `unsupported content type`），"
+           "因此场景使用下列派生 PNG，源文件仍保留原始 JPG：", "",
+           "| 派生文件 | 来源 | 尺寸 | 大小 |", "| --- | --- | --- | ---: |"]
+    pngs = []
+    for sub in (os.path.join(TEX, "png"), os.path.join(ENV, "assets", "meshes", "textures", "png")):
+        if os.path.isdir(sub):
+            for f in sorted(os.listdir(sub)):
+                if f.lower().endswith(".png"):
+                    pngs.append(os.path.join(sub, f))
+    for p_ in pngs:
+        src = ("lunar_ground_02_diff_2k.jpg" if "lunar_ground" in os.path.basename(p_)
+               else os.path.basename(p_).replace("_diff_512.png", "_diff.jpg"))
+        with Image.open(p_) as im:
+            px = f"{im.size[0]} × {im.size[1]}"
+        md.append(f"| `{os.path.relpath(p_, ENV).replace(os.sep, '/')}` | {src} | {px} | "
+                  f"{size_of(p_)/1e6:.2f} MB |")
+    md += ["", "生成命令：`python tools/prepare_mujoco_textures.py`；"
+           "源纹理均为 CC0（Poly Haven），派生文件沿用 CC0。", ""]
     with open(os.path.join(DESIGN, "asset_sources.md"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(md))
 
@@ -409,7 +429,8 @@ def main() -> int:
              "`rock_01` 为摄影测量网格，焊接后仍存在内部重叠面（非流形边），"
              "不影响可视化渲染，用于碰撞时建议使用 MuJoCo 的凸包（`convex`）或简化网格。",
              f"- 纹理：{val['summary']['texture_count']} 个文件，均可被 Pillow 正常解码："
-             f"**{'通过' if tex_ok else '异常'}**",
+             f"**{'通过' if tex_ok else '异常'}**"
+             "（另有 8 个场景用 PNG 派生纹理，见 asset_sources.md §8）",
              f"- 参考照片：{val['summary']['reference_count']} 个，均可解码",
              "- 原始 glTF 包保留在 `assets/meshes/original/gltf/`，可用于重新导出 STL/FBX",
              "",
