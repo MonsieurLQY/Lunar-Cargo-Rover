@@ -1,0 +1,34 @@
+# 六轮月面货运机器人 —— 控制模块参数
+# 几何参数取自《月面货运机器人结构与 MuJoCo 建模设计报告》表 2-1 / models/rover.xml
+vehicle:
+  wheel_radius: 0.220       # r, m   轮胎外径 0.440 m
+  track_width: 0.960        # B, m   左右轮中心距，半轮距 0.480 m
+  x_front: 0.650            # 前轴纵向位置, m（前轴两轮独立转向）
+  x_middle: -0.100          # 中轴纵向位置, m（四轮固定朝向）
+  x_rear: -0.650            # 后轴纵向位置, m（四轮固定朝向）
+  max_steer_deg: 35.0       # 前轮最大转向角, deg（MJCF 侧同为 35°）
+  max_steer_rate_deg: 60.0  # 前轮最大转向速度, deg/s（假设值，待舵机实测）
+  max_wheel_speed: 8.0      # 车轮最大转速, rad/s
+  max_speed: 1.0            # 最大行驶速度, m/s
+
+# 以下量由程序按上式派生，此处仅列出用于核对
+derived:
+  axle_base: 1.300          # 前轴至后轴, m
+  rear_center_x: -0.375     # 等效后轴中心 X_rc = (x_m + x_r)/2, m
+  wheelbase: 1.025          # 等效轴距 L_eff = x_front - X_rc, m
+  max_curvature: 0.5144     # kappa_max = tan(dmax)/(L_eff + B/2*tan(dmax)), 1/m
+  min_turning_radius: 1.9439  # 1/kappa_max, m
+
+simulation:
+  dt: 0.001                 # 积分步长, s
+  control_dt: 0.1           # 控制周期, s
+
+reference_driver:
+  v_ref: 0.5                # 测试用参考速度, m/s
+  k_y: 1.2                  # 横向误差反馈增益
+  k_psi: 1.6                # 航向误差反馈增益
+
+paths:
+  straight: {length: 20.0, ds: 0.05}
+  circular: {radius: 4.0, sweep_deg: 180.0, ds: 0.05}
+  s_curve: {radius: 4.0, straight_len: 2.5, arc_len: 3.0, ds: 0.05}

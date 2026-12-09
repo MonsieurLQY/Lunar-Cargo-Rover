@@ -1,0 +1,176 @@
+# Lunar Cargo Rover — Mechanical, Kinematic, Dynamic & Sensor Parameters
+# Reference: Krawciw et al. (2026), Lunar Rover Cargo Transport: Mission Concept and Field Test
+# Coordinate Convention (MuJoCo / Right-Handed):
+#   +X: Forward | +Y: Left | +Z: Up | Ground Plane: Z = 0.0 m
+#   Units: length [m], angle [rad], mass [kg], inertia [kg*m^2], torque [N*m], force [N], time [s]
+
+coordinate_frames:
+  world_ground_z_m: 0.0
+  lunar_gravity_m_s2: [0.0, 0.0, -1.62]
+  rover_body_initial_world_pos_m: [0.0, 0.0, 0.320]
+  # Kinematic control reference point (projection of rear-4-wheel center onto ground Z = 0)
+  control_origin_site_name: "control_origin"
+  T_rover_to_control_origin:
+    translation_m: [-0.375, 0.000, -0.320]
+    rotation_quat_wxyz: [1.0, 0.0, 0.0, 0.0]
+  control_origin_initial_world_pos_m: [-0.375, 0.000, 0.000]
+
+# 3.1 Geometric Parameters (Section 3.1)
+geometry:
+  L_b_body_length_m: 1.720            # Chassis + cab structural length (-0.820 .. +0.900 m)
+  W_b_body_width_m: 1.110             # Width across outer tire faces (±0.555 m); deck width = 0.700 m
+  H_b_body_height_m: 1.040            # Cab roof height from ground (with roof OS-1 lidar = 1.110 m)
+  overall_bounding_box_loaded_m:
+    length_m: 1.790                   # Rear lidar (-0.855 m) to front camera (+0.935 m)
+    width_m: 1.570                    # Across cargo leg footpad outer edges (±0.785 m)
+    height_m: 1.120                   # Top of loaded cylindrical cargo module (0.780 + 0.340 m)
+  r_wheel_radius_m: 0.220             # Wheel diameter = 0.440 m
+  w_wheel_width_m: 0.150              # Tire width (rim cap = 0.158 m)
+  B_track_width_m: 0.960              # Left-to-right wheel center distance (half-track = 0.480 m)
+  L1_front_to_mid_axle_m: 0.750       # +0.650 - (-0.100) m
+  L2_mid_to_rear_axle_m: 0.550        # -0.100 - (-0.650) m (total wheelbase = 1.300 m)
+  L_eff_effective_wheelbase_m: 1.025  # L1 + L2 / 2 = 0.750 + 0.275 m
+  h_ground_clearance_m: 0.200         # Belly plate clearance (retracted leg footpads at 0.300 m)
+  delta_max_front_steer_rad: 0.610865 # ±35.0 deg inner wheel steering limit
+
+  # Six wheel centers [x, y, z] in m
+  wheel_centers_in_rover_frame_m:
+    wheel_left_front:   [ 0.650,  0.480, -0.100]
+    wheel_right_front:  [ 0.650, -0.480, -0.100]
+    wheel_left_middle:  [-0.100,  0.480, -0.100]
+    wheel_right_middle: [-0.100, -0.480, -0.100]
+    wheel_left_rear:    [-0.650,  0.480, -0.100]
+    wheel_right_rear:   [-0.650, -0.480, -0.100]
+
+  wheel_centers_initial_world_m:
+    wheel_left_front:   [ 0.650,  0.480,  0.220]
+    wheel_right_front:  [ 0.650, -0.480,  0.220]
+    wheel_left_middle:  [-0.100,  0.480,  0.220]
+    wheel_right_middle: [-0.100, -0.480,  0.220]
+    wheel_left_rear:    [-0.650,  0.480,  0.220]
+    wheel_right_rear:   [-0.650, -0.480,  0.220]
+
+# 3.2 Dynamic & Actuator Parameters (Section 3.2)
+dynamics:
+  rover_chassis_mass_kg: 48.0
+  steer_knuckle_mass_kg: 1.2          # x2 knuckles = 2.4 kg
+  single_wheel_mass_kg: 3.0           # x6 wheels = 18.0 kg (total unloaded rover = 68.4 kg)
+  cargo_body_mass_kg: 20.0
+  single_leg_mass_kg: 1.2             # x4 legs = 4.8 kg (total cargo assembly = 24.8 kg)
+  total_loaded_system_mass_kg: 93.2
+
+  center_of_mass_local_m:
+    rover:              [0.0896, 0.0000,  0.0750]
+    steer_knuckle:      [0.0000, 0.0000,  0.0600]
+    single_wheel:       [0.0000, 0.0000,  0.0000]
+    cargo:              [0.0000, 0.0000,  0.0000]
+    single_cargo_leg:   [0.0000, 0.0000, -0.0893]
+
+  principal_inertia_kg_m2:
+    rover:              [14.14981, 13.84331, 3.08666]
+    steer_knuckle:      [ 0.00181,  0.00181, 0.00074]
+    single_wheel:       [ 0.04192,  0.04192, 0.07260]
+    cargo:              [ 2.52200,  2.52200, 1.15600]
+    single_cargo_leg:   [ 0.04519,  0.04519, 0.00116]
+
+  tire_ground_friction: [1.3, 0.005, 0.0001] # [sliding, torsional, rolling]
+  leg_foot_friction:    [1.4, 0.010, 0.0010]
+  wheel_max_drive_torque_nm: 35.0
+  wheel_max_angular_speed_rad_s: 8.0         # ~1.76 m/s linear speed
+  front_steer_max_torque_nm: 80.0
+  front_steer_max_speed_rad_s: 1.57          # ~90 deg/s
+
+# 3.3 Cargo & Unloading Mechanism Parameters (Section 3.3)
+cargo_and_unloading:
+  cargo_cylinder_diameter_m: 0.680
+  cargo_cylinder_length_m: 1.080
+  cargo_overall_width_with_outriggers_m: 1.570
+  cargo_initial_world_pos_m: [-0.250, 0.000, 0.780]
+  cargo_offset_in_rover_frame_m: [-0.250, 0.000, 0.460]
+  cargo_lock_weld_name: "cargo_lock"
+
+  leg_mounts_in_cargo_frame_m:
+    leg_front_left:  [ 0.420,  0.720, -0.180]
+    leg_front_right: [ 0.420, -0.720, -0.180]
+    leg_rear_left:   [-0.420,  0.720, -0.180]
+    leg_rear_right:  [-0.420, -0.720, -0.180]
+  leg_slide_axis_unit_vec: [0.0, 0.0, -1.0]
+  leg_max_stroke_m: 0.650
+  leg_ground_touch_stroke_m: 0.300
+  leg_recommended_lift_stroke_m: 0.480
+  leg_max_thrust_force_n: 80.0               # per leg (320 N total >> 40.2 N lunar cargo weight)
+
+  departure_clearance_m:
+    lateral_per_side_m: 0.100                # Footpad inner |Y|=0.655 m vs tire outer |Y|=0.555 m
+    vertical_above_cradle_saddle_m: 0.162    # Lifted cylinder bottom 0.602 m vs saddle base 0.440 m
+    vertical_above_cradle_wings_m: 0.087     # Lifted cylinder bottom 0.602 m vs 45-deg wing tip 0.515 m
+
+# 3.4 Sensor Virtual Mounting & Occlusion Parameters (Section 3.4)
+sensors:
+  lidar_front_top:
+    site_name: "lidar_front_top"
+    pos_in_rover_frame_m: [0.680, 0.000, 0.805]
+    height_above_ground_m: 1.125
+    horizontal_scan_plane_normal: [0.0, 0.0, 1.0]
+    horizontal_360_occlusion_deg: "None (0 deg occluded at Z = 1.125 m; 5 mm above loaded cargo top 1.120 m)"
+    note_for_environment_rocks: "For roof scan plane Z=1.125 m, obstacles scanned directly at roof height must exceed 1.13 m; for low lunar rocks (0.25~0.60 m), use front nose 2D scan height Z=0.38 m at pos=[0.94, 0.0, 0.06] in rover frame (unobstructed forward FOV [-115 deg, +115 deg])."
+  lidar_front_down:
+    site_name: "lidar_front_down"
+    pos_in_rover_frame_m: [0.780, -0.045, 0.750]
+    height_above_ground_m: 1.070
+    pitch_down_deg: 30.0
+  lidar_rear:
+    site_name: "lidar_rear"
+    pos_in_rover_frame_m: [-0.820, 0.000, 0.070]
+    height_above_ground_m: 0.390
+  camera_front:
+    camera_name: "camera_front"
+    pos_in_rover_frame_m: [0.920, 0.000, 0.100]
+    height_above_ground_m: 0.420
+    fovy_deg: 60.0
+  camera_rear:
+    camera_name: "camera_rear"
+    pos_in_rover_frame_m: [-0.830, 0.000, 0.090]
+    height_above_ground_m: 0.410
+    fovy_deg: 60.0
+  imu_site:
+    site_name: "imu_site"
+    pos_in_rover_frame_m: [0.000, 0.000, 0.000]
+    height_above_ground_m: 0.320
+
+# 4.1 & 4.2 MJCF Interface Names
+mjcf_interface:
+  bodies: ["rover", "cargo"]
+  freejoints: ["rover_pose", "cargo_pose"]
+  wheel_joints:
+    - "wheel_left_front"
+    - "wheel_right_front"
+    - "wheel_left_middle"
+    - "wheel_right_middle"
+    - "wheel_left_rear"
+    - "wheel_right_rear"
+  wheel_velocity_actuators:
+    - "drive_left_front"
+    - "drive_right_front"
+    - "drive_left_middle"
+    - "drive_right_middle"
+    - "drive_left_rear"
+    - "drive_right_rear"
+  front_steer_joints:
+    - "steer_left_front"
+    - "steer_right_front"
+  front_steer_position_actuators:
+    - "steer_act_left_front"
+    - "steer_act_right_front"
+  leg_slide_joints:
+    - "leg_front_left"
+    - "leg_front_right"
+    - "leg_rear_left"
+    - "leg_rear_right"
+  leg_position_actuators:
+    - "extend_front_left"
+    - "extend_front_right"
+    - "extend_rear_left"
+    - "extend_rear_right"
+  equality_welds:
+    - "cargo_lock"

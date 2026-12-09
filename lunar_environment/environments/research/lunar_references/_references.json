@@ -1,0 +1,162 @@
+[
+  {
+    "file": "01_apollo_as11-40-5878.jpg",
+    "nasa_id": "as11-40-5878",
+    "title": "Apollo 11 · 月壤上的靴印特写",
+    "note": "细粒月壤被压实后仍能保持清晰的鞋纹，说明月壤内聚力强、颗粒棱角分明；地面纹理应表现细小颗粒与凹坑，而非平滑色块。",
+    "px": [
+      1593,
+      1600
+    ],
+    "orig_px": [
+      3896,
+      3912
+    ],
+    "orig_url": "https://images-assets.nasa.gov/image/as11-40-5878/as11-40-5878~orig.jpg",
+    "bytes": 492602
+  },
+  {
+    "file": "02_apollo_as11-40-5903.jpg",
+    "nasa_id": "as11-40-5903",
+    "title": "Apollo 11 · 低太阳角下的长阴影",
+    "note": "太阳高度角约 10.6°，约 1.8 m 高的人影被拉长到 8 m 以上；阴影边缘锐利、明暗对比极强 → 场景应使用单方向硬光源与低角度平行光。",
+    "px": [
+      1600,
+      1562
+    ],
+    "orig_px": [
+      5189,
+      5067
+    ],
+    "orig_url": "https://images-assets.nasa.gov/image/as11-40-5903/as11-40-5903~orig.jpg",
+    "bytes": 495481
+  },
+  {
+    "file": "03_apollo_as11-40-5874.jpg",
+    "nasa_id": "as11-40-5874",
+    "title": "Apollo 11 · 登月舱旁的水平月面与脚印带",
+    "note": "大面积平坦月面上散布细碎坑洼与脚印，远处地平线平直 → 本项目采用水平地面是合理的。",
+    "px": [
+      1600,
+      1584
+    ],
+    "orig_px": [
+      3922,
+      3882
+    ],
+    "orig_url": "https://images-assets.nasa.gov/image/as11-40-5874/as11-40-5874~orig.jpg",
+    "bytes": 496008
+  },
+  {
+    "file": "04_apollo_as11-40-5931.jpg",
+    "nasa_id": "as11-40-5931",
+    "title": "Apollo 11 · 岩石散布与行进痕迹",
+    "note": "岩石在平坦月面上呈稀疏、不规则、成簇分布，单块直径多在 5–40 cm；可据此设定中小型岩石的密度与间距（不采用等间距阵列）。",
+    "px": [
+      1518,
+      1600
+    ],
+    "orig_px": [
+      3885,
+      4095
+    ],
+    "orig_url": "https://images-assets.nasa.gov/image/as11-40-5931/as11-40-5931~orig.jpg",
+    "bytes": 434413
+  },
+  {
+    "file": "05_apollo_as11-40-5954.jpg",
+    "nasa_id": "as11-40-5954",
+    "title": "Apollo 11 · 小坑与坑缘碎石堆",
+    "note": "撞击坑边缘岩块明显富集、尺寸更大，坑内因低太阳角整片处于阴影 → 岩石应沿局部“地质特征”成簇，而不是均匀撒点。",
+    "px": [
+      1600,
+      1590
+    ],
+    "orig_px": [
+      3904,
+      3880
+    ],
+    "orig_url": "https://images-assets.nasa.gov/image/as11-40-5954/as11-40-5954~orig.jpg",
+    "bytes": 411836
+  },
+  {
+    "file": "06_apollo_as14-64-9099.jpg",
+    "nasa_id": "as14-64-9099",
+    "title": "Apollo 14 · 高地亮灰月壤与巨石带",
+    "note": "高地月壤明显更亮，岩块棱角分明、尺寸可达 1 m 以上 → 可作为大型岩石的形状与灰度参考（Our rock_01/rock_02 与之相似）。",
+    "px": [
+      1457,
+      1600
+    ],
+    "orig_px": [
+      3916,
+      4300
+    ],
+    "orig_url": "https://images-assets.nasa.gov/image/as14-64-9099/as14-64-9099~orig.jpg",
+    "bytes": 340758
+  },
+  {
+    "file": "07_apollo_as15-85-11451.jpg",
+    "nasa_id": "as15-85-11451",
+    "title": "Apollo 15 · 月球车与 Hadley Delta 斜坡",
+    "note": "远处山脊呈锯齿状剪影、无雾霾、无空气透视；坡面因低太阳角出现大面积阴影 → 背景板可用黑色天空 + 灰色山脊剪影，不需要雾效。",
+    "px": [
+      1600,
+      1600
+    ],
+    "orig_px": [
+      4095,
+      4095
+    ],
+    "orig_url": "https://images-assets.nasa.gov/image/as15-85-11451/as15-85-11451~orig.jpg",
+    "bytes": 515102
+  },
+  {
+    "file": "08_apollo_as15-88-11866.jpg",
+    "nasa_id": "as15-88-11866",
+    "title": "Apollo 15 · 登月舱、月球车与远山轮廓",
+    "note": "密集脚印与车辙在地面上形成高对比纹理；远山轮廓位于地平线附近 → 地平线附近可放置低调的远山背景板（可选资源）。",
+    "px": [
+      1600,
+      1600
+    ],
+    "orig_px": [
+      4095,
+      4095
+    ],
+    "orig_url": "https://images-assets.nasa.gov/image/as15-88-11866/as15-88-11866~orig.jpg",
+    "bytes": 663121
+  },
+  {
+    "file": "09_apollo_as16-113-18339.jpg",
+    "nasa_id": "as16-113-18339",
+    "title": "Apollo 16 · 高地月面与月尘覆盖的岩块",
+    "note": "高地月面反照率较高（偏亮灰），岩石表面常覆盖一层细尘，边缘发亮 → 岩石材质应低饱和、略带粉尘感，避免高光过强。",
+    "px": [
+      1600,
+      1600
+    ],
+    "orig_px": [
+      3928,
+      3928
+    ],
+    "orig_url": "https://images-assets.nasa.gov/image/as16-113-18339/as16-113-18339~orig.jpg",
+    "bytes": 519976
+  },
+  {
+    "file": "10_apollo_as11-44-6552.jpg",
+    "nasa_id": "as11-44-6552",
+    "title": "Apollo 11 · 月平线之上的地球与纯黑天空",
+    "note": "无大气散射，天空为纯黑，仅在月平线处出现锐利边界 → 背景色取 #000000，不添加天空渐变或雾霾。",
+    "px": [
+      1600,
+      1600
+    ],
+    "orig_px": [
+      4149,
+      4149
+    ],
+    "orig_url": "https://images-assets.nasa.gov/image/as11-44-6552/as11-44-6552~orig.jpg",
+    "bytes": 168805
+  }
+]

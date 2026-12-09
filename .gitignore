@@ -3,3 +3,25 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 outputs/
+
+# 控制与传感器验收生成物
+/controllers/figures/
+/controllers/tests/data/exp_*.npz
+/sensor_results/
+/sensors/my_check/
+/sensors/results/*
+!/sensors/results/summary.json
+!/sensors/results/robustness.json
+
+# 月面素材原始下载、预览及汇报导出
+/lunar_environment/environments/assets/meshes/original/
+/lunar_environment/environments/assets/meshes/previews/
+/lunar_environment/environments/assets/textures/*
+!/lunar_environment/environments/assets/textures/lunar_ground_02_diff_2k.jpg
+/lunar_environment/environments/research/lunar_references/*.jpg
+/lunar_environment/environments/research/lunar_references/*.png
+/lunar_environment/environments/design/*.png
+/lunar_environment/environments/design/*.pdf
+/lunar_environment/docs/*.pptx
+
+/changelog

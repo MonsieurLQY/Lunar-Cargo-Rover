@@ -1,0 +1,29 @@
+{
+  "seed": 13,
+  "perturbation_trials": 30,
+  "perturbation_accepted": 30,
+  "perturbation_max_m": 0.008651985690568255,
+  "perturbation_max_deg": 0.1422696891193902,
+  "gyro_std_rad_s": 0.003,
+  "gyro_z_bias_rad_s": 0.01,
+  "wheel_std_rad_s": 0.03,
+  "range_std_m": 0.01,
+  "noisy_scans": 274,
+  "noisy_accepted": 274,
+  "noisy_rmse_m": 0.0036508178517129413,
+  "noisy_yaw_rmse_deg": 0.0501817489859627,
+  "map_benchmark": {
+    "raw": {
+      "points": 36949,
+      "samples": 5,
+      "median_icp_ms": 1701.7298999999184,
+      "max_position_error_m": 0.0002802494630450417
+    },
+    "grid_5cm": {
+      "points": 674,
+      "samples": 5,
+      "median_icp_ms": 32.3378999992201,
+      "max_position_error_m": 0.004669803850510591
+    }
+  }
+}

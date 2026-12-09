@@ -1,0 +1,8 @@
+# rock_05 material (Poly Haven CC0)
+newmtl rock_05_mat
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 8
+illum 2
+map_Kd textures/rock_05_diff.jpg
