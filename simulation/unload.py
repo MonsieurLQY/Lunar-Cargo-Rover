@@ -10,7 +10,7 @@ import numpy as np
 VIEWER_FRAME_S = 0.04
 
 
-def unload_cargo(model, data, window=None) -> dict:
+def unload_cargo(model, data, window=None, *, playback_rate: float = 1.0) -> dict:
     """Transfer the cargo to its feet, then drive the rover clear and stop."""
     rover_joint = data.joint("rover_pose")
     cargo_joint = data.joint("cargo_pose")
@@ -96,8 +96,8 @@ def unload_cargo(model, data, window=None) -> dict:
             if window:
                 if refresh:
                     window.sync()
-                    next_frame_time += VIEWER_FRAME_S
-                elapsed = data.time - initial_time
+                    next_frame_time += VIEWER_FRAME_S * playback_rate
+                elapsed = (data.time - initial_time) / playback_rate
                 time.sleep(max(0.0, wall_start + elapsed - time.monotonic()))
         return f"{phase}_timeout"
 

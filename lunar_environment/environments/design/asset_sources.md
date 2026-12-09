@@ -179,7 +179,7 @@ MuJoCo 3.17 的官方 wheel 只接受 PNG 纹理（JPEG 报 `unsupported content
 
 | 派生文件 | 来源 | 尺寸 | 大小 |
 | --- | --- | --- | ---: |
-| `assets/textures/png/lunar_ground_02_1024.png` | lunar_ground_02_diff_2k.jpg | 1024 × 1024 | 0.44 MB |
+| `assets/textures/png/lunar_ground_02_1024.png` | `lunar_ground_02_diff_2k.jpg` 与 `lunar_gravel_01_diff_1k.jpg` 合成 | 1024 × 1024 | 0.80 MB |
 | `assets/meshes/textures/png/rock_01_diff_512.png` | rock_01_diff.jpg | 512 × 512 | 0.19 MB |
 | `assets/meshes/textures/png/rock_02_diff_512.png` | rock_02_diff.jpg | 512 × 512 | 0.24 MB |
 | `assets/meshes/textures/png/rock_03_diff_512.png` | rock_03_diff.jpg | 512 × 512 | 0.18 MB |

@@ -17,6 +17,7 @@ class PlanarLidar:
         self._vehicle_geom = np.isin(model.body_rootid[model.geom_bodyid], roots)
         self._groups = np.ones(6, dtype=np.uint8)
         self._groups[5] = 0  # Scene helpers and route markers.
+        self._visual_horizon = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "lunar_horizon")
 
     def scan_ranges(self, data):
         """Return 360 (default) distances and a mask identifying vehicle returns."""
@@ -27,7 +28,7 @@ class PlanarLidar:
         geom_id = np.empty(1, dtype=np.int32)
         for i, ray in enumerate(rays):
             distance = mujoco.mj_ray(
-                self._model, data, site.xpos, ray, self._groups, True, -1, geom_id
+                self._model, data, site.xpos, ray, self._groups, True, self._visual_horizon, geom_id
             )
             if 0 < distance <= self.max_range_m:
                 if self._vehicle_geom[geom_id[0]]:

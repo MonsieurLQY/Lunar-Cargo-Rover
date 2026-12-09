@@ -28,6 +28,7 @@ CONTROL_DT = 0.01
 SCAN_TICKS = 10
 INITIAL_DISPLAY_S = 4.0
 DELIVERY_INITIAL_DISPLAY_S = 2.0
+VIEWER_PLAYBACK_RATE = 1.15
 LOG_COLUMNS = (
     "time_s", "actual_x_m", "actual_y_m", "actual_yaw_rad",
     "estimated_x_m", "estimated_y_m", "estimated_yaw_rad",
@@ -241,7 +242,8 @@ def run_replay(teach_dir: Path, shift_y: float, output_dir: Path, show_viewer: b
             if window:
                 if tick % 5 == 0:
                     window.sync()
-                time.sleep(max(0.0, started + data.time - time.monotonic()))
+                elapsed = data.time / VIEWER_PLAYBACK_RATE
+                time.sleep(max(0.0, started + elapsed - time.monotonic()))
 
         # Stop commands and evaluate against simulation truth, separate from the controller.
         with window.lock() if window else nullcontext():
@@ -272,7 +274,7 @@ def run_replay(teach_dir: Path, shift_y: float, output_dir: Path, show_viewer: b
             writer.writerow(LOG_COLUMNS)
             writer.writerows(records)
         if unload:
-            delivery = unload_cargo(model, data, window) if arrived else {
+            delivery = unload_cargo(model, data, window, playback_rate=VIEWER_PLAYBACK_RATE) if arrived else {
                 "success": False, "reason": "estimated_goal_not_reached",
             }
             report["unload"] = delivery

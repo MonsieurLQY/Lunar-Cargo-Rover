@@ -42,7 +42,8 @@
     "goal": [
       27.0,
       10.0
-    ]
+    ],
+    "rock_roll_deg": 180
   },
   "counts": {
     "rocks_total": 45,
@@ -743,7 +744,8 @@
       "radius": 1.4598074655026727,
       "id": "R45",
       "role": "车头正前方的演示障碍",
-      "lat": 0.65
+      "lat": 0.65,
+      "roll_deg": 0
     }
   ],
   "pebbles": [
