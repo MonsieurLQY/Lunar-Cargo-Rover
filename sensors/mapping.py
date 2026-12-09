@@ -39,11 +39,12 @@ class PointCloudMapper:
             self._scans.append(points_in_map)
         return points_in_map.copy()
 
-    def get_map(self):
+    def get_map(self, *, recent: int | None = None):
         """Return one centroid per occupied square cell, in metres."""
         if not self._scans:
             return np.empty((0, 2), dtype=float)
-        points = np.concatenate(self._scans)
+        scans = self._scans if recent is None else self._scans[-recent:]
+        points = np.concatenate(scans)
         cells = np.floor(points / self.cell_size_m).astype(np.int64)
         _, indices = np.unique(cells, axis=0, return_inverse=True)
         indices = indices.ravel()

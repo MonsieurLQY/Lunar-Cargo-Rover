@@ -31,13 +31,21 @@ python -m scripts.run_bypass --viewer
 ## 示教与受扰复驶
 
 ```sh
-python -m scripts.run_bypass --teach-dir outputs/lunar_teach
-python -m scripts.run_replay --teach-dir outputs/lunar_teach --shift-y 0.30 --out outputs/replay_plus_030 --viewer
+python -m scripts.run_bypass --teach-dir outputs/lunar_teach_sensors
+python -m scripts.run_replay --teach-dir outputs/lunar_teach_sensors --shift-y 0.30 --out outputs/replay_plus_030 --viewer
 ```
 
-示教目录保存实跑轨迹、雷达点云地图与名义起点。复驶使用实时 LiDAR、IMU、轮速与转向编码器定位。正 `--shift-y` 表示车辆朝世界 +Y 平移，初始车头沿 +X 时是向左偏移。查看器中青色是示教线，橙色是本次复驶实线。
+示教以首帧车体控制点为局部原点，用轮速、前轮转角和陀螺仪预测，用 LiDAR 匹配近期关键帧子图来校正。实跑轨迹、参考地图和名义起点均来自这次传感器示教。旧版真值示教目录需要重新采集。复驶使用实时 LiDAR、IMU、轮速与转向编码器定位。正 `--shift-y` 表示车辆朝世界 +Y 平移，初始车头沿 +X 时是向左偏移。查看器中青色是示教线，橙色是本次复驶实线。
 
-去掉 `--viewer` 可无界面验收。每次运行用新目录保存 `replay.csv` 和 `summary.json`，可比较真实与估计位姿、回轨时间、停车误差及雷达接受状态。仿真真值用于示教和复驶验收，复驶指令由估计位姿生成。
+示教目录中的 `sensor_log.npz` 保存原始观测。每行 `readings` 依次是时间、六轮轮速、两个前轮转角、三轴加速度和三轴角速度。`lidar_reading_indices` 将扫描帧关联到读数行，`lidar_offsets` 给出各帧在 `lidar_xy` 中的区间边界。
+
+联合扰动可用 `--shift-y 0.50 --shift-yaw-deg 15`，让车横移 0.50 m，车头从 +X 朝 +Y 转 15°。首帧常规配准失配时，定位器从名义航向两侧尝试初值。
+
+查看器在起步前停留 4 秒。左下角显示 LiDAR 校正量、车头航向、路线切线方向和指令偏航角速度。起步阶段采用近景，随后拉远到绕行全景。
+
+去掉 `--viewer` 可无界面验收。每次运行用新目录保存 `replay.csv` 和 `summary.json`，可比较真实与估计位姿、回轨时间、停车误差及雷达接受状态。示教与复驶的导航指令都由估计位姿生成。仿真真值用于注入扰动、验收误差和绘制实跑轨迹。
+
+加 `--unload` 可以在复驶停车后演示卸货。四脚稳定承重后释放货舱锁，顶升并确认净空，再让车向前驶离约 2 m 并停稳。完整演示的起步停留为 2 秒，行驶与卸货均按 1 倍速播放。卸货近景显示四脚载荷和锁定状态。`summary.json` 的 `unload` 字段记录最终支撑、货舱漂移、驶离距离和净空。
 
 修改机械模型、传感器安装位或岩石布局后，在仓库根目录重新生成月面场景：
 

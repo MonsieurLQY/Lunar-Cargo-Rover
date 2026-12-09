@@ -25,7 +25,7 @@ class Localization:
     Missing or rejected scans leave the predicted pose available to the caller.
     """
 
-    def __init__(self, sensors, reference_map, initial_pose):
+    def __init__(self, sensors, reference_map, initial_pose, *, icp=None):
         reference = np.array(reference_map, dtype=float, copy=True)
         if reference.ndim != 2 or reference.shape[1] != 2 or not np.all(np.isfinite(reference)):
             raise ValueError("Expected a finite (N, 2) reference map.")
@@ -33,7 +33,7 @@ class Localization:
             raise ValueError("At least 10 reference points are needed for ICP.")
         self._reference = reference
         self._odometry = Odometry(sensors.radius_m, sensors.wheels_in_base, initial_pose)
-        self._icp = PlanarICP(sensors.lidar_in_base)
+        self._icp = icp if icp is not None else PlanarICP(sensors.lidar_in_base)
         self._time = None
         self._previous_wheel = None
         self._previous_steer = None
@@ -67,7 +67,7 @@ class Localization:
         self._forward_speed = speed
         return self.get_estimate()
 
-    def update_lidar(self, timestamp_s, scan):
+    def update_lidar(self, timestamp_s, scan, *, startup_search=False, reference_map=None):
         """Apply at most one ICP result to the current sensor timestamp."""
         timestamp = float(timestamp_s)
         if self._time is None or not math.isclose(timestamp, self._time, abs_tol=1e-8, rel_tol=0.0):
@@ -75,9 +75,20 @@ class Localization:
         if self._last_scan_time == self._time:
             raise ValueError("A LiDAR frame has already been processed at this timestamp.")
 
-        corrected, info = self._icp.localize(
-            scan=scan, reference_map=self._reference, initial_pose=self._odometry.pose
-        )
+        prior = self._odometry.pose
+        reference = self._reference if reference_map is None else reference_map
+        corrected, info = self._icp.localize(scan, reference, prior)
+        if startup_search and not info["accepted"]:
+            # Try both directions around the nominal start without knowing the perturbation.
+            matches = []
+            for heading_offset in (-15.0, 15.0):
+                seed = np.asarray(prior) + [0.0, 0.0, math.radians(heading_offset)]
+                pose, match = self._icp.localize(scan, reference, seed)
+                yaw_error = math.atan2(math.sin(pose[2] - prior[2]), math.cos(pose[2] - prior[2]))
+                if match["accepted"] and abs(yaw_error) <= math.radians(25.0):
+                    matches.append((pose, match))
+            if matches:
+                corrected, info = min(matches, key=lambda item: item[1]["rmse"])
         if info["accepted"]:
             self._odometry.correct_pose(corrected)
         self._last_scan_time = self._time
