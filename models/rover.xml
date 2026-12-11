@@ -28,7 +28,7 @@
   </default>
 
   <worldbody>
-    <include file="../environments/flat.xml"/>
+    <include file="../lunar_environment/environments/flat.xml"/>
 
     <!-- ==================== 1. ROVER CHASSIS & CAB ==================== -->
     <body name="rover" pos="0 0 0.32">

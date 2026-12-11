@@ -63,7 +63,7 @@ python lunar_environment/tools/build_scene_xml.py --rover models/rover.xml --mou
 flowchart LR
     Demo["scripts/run_demo.py"] --> Sim["simulation/ 仿真集成"]
     Model["models/ 车体与货舱"] --> Sim
-    Map["environments/ 月面场景"] --> Sim
+    Map["lunar_environment/environments/ 月面场景"] --> Sim
     Sim --> Sense["sensors/ 感知"]
     Sense --> Control["controllers/ 导航与卸货"]
     Control --> Sim
@@ -75,7 +75,7 @@ flowchart LR
 | B · 机械 | `models/` | 六轮驱动、悬架验证、货舱支腿与锁定约束 |
 | C · 传感器 | `sensors/` | 对照论文 Fig. 3 校准安装点，交付 LiDAR 射线和相机画面 |
 | D · 控制 | `controllers/` | 目标导航、局部避障、终点停车和卸货状态机，与 B 联调支腿 |
-| E · 环境 | `environments/` | 起伏碰撞地形、岩石障碍、月面材质和演示录制 |
+| E · 环境 | `lunar_environment/environments/` | 起伏碰撞地形、岩石障碍、月面材质和演示录制 |
 
 从 `develop` 创建功能分支，向 `develop` 提交 Pull Request。集成验证通过后，由 A 合并到 `main`。每个 PR 附上本模块的最小复现命令或验收记录。
 
