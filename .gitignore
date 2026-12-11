@@ -3,6 +3,9 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 outputs/
+!/outputs/
+/outputs/*
+!/outputs/lunar-replay-20261211-223655/
 
 # 控制与传感器验收生成物
 /controllers/figures/

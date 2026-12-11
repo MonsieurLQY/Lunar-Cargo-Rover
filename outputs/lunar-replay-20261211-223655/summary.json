@@ -1,0 +1,63 @@
+{
+  "success": true,
+  "reason": "goal",
+  "controller": "mpc",
+  "shift_y_m": 0.5,
+  "shift_yaw_deg": 15.0,
+  "initial_estimated_pose": [
+    -0.023490127570643175,
+    0.4854045377935111,
+    0.2644495596441989
+  ],
+  "recovered_at_s": 5.849999999999578,
+  "stop_pose": [
+    20.588825050623026,
+    -2.8537516276629313,
+    -0.00447335578320196
+  ],
+  "stop_position_error_m": 0.060236740197982364,
+  "estimated_goal_error_m": 0.04093284399912791,
+  "stop_heading_error_deg": 0.32566985493793704,
+  "stop_speed_m_s": 4.101993260733585e-06,
+  "estimated_stop_speed_m_s": 3.9520306238309735e-06,
+  "brake_time_s": 29.559999999994496,
+  "rock_contact": false,
+  "cargo_locked": true,
+  "duration_s": 30.55999999999394,
+  "mpc": {
+    "solves": 296,
+    "failures": 0,
+    "median_solve_ms": 2.34223600000405,
+    "max_solve_ms": 5.261027999949874
+  },
+  "unload": {
+    "success": true,
+    "reason": "cargo_delivered",
+    "phase_start_s": {
+      "Support cargo": 30.55999999999394,
+      "Release latch": 31.65999999999333,
+      "Lift cargo": 32.05999999999322,
+      "Drive clear": 33.33999999999478,
+      "Final stop": 40.020000000002945
+    },
+    "final_cargo_locked": false,
+    "foot_loads_n": [
+      10.043999979783388,
+      10.044000020216423,
+      10.04399997978525,
+      10.0440000202173
+    ],
+    "cargo_lift_m": 0.16190758380902337,
+    "cargo_drift_m": 8.69822110519781e-05,
+    "rover_advance_m": 2.026781991672396,
+    "final_rover_xyz_m": [
+      25.615582617959614,
+      7.135307403582222,
+      0.31996683619354355
+    ],
+    "final_rover_speed_m_s": 1.814844417053447e-08,
+    "final_clearance_m": 0.9432625623348707,
+    "min_departure_clearance_m": 0.09992019212496836
+  },
+  "playback_elapsed_s": 37.89466902899994
+}
