@@ -17,10 +17,12 @@ controllers/
 ├── kinematics.py         运动学模型：Euler / RK4 / 解析解，位姿传播与坐标变换
 ├── reference_path.py     参考轨迹：解析生成、CSV 读写、最近点搜索、投影与误差
 ├── ackermann.py          阿克曼转角、六轮轮速分配、四级限幅与逆解
+├── mpc.py                线性时变 MPC 与带约束的求解器
 ├── sim_2d.py             二维运动学仿真器 + 测试用线性反馈引导器
 ├── figures/              报告插图（脚本输出，300 dpi）
 └── tests/
     ├── validation.py     生成轨迹、跑十组验证、写 results.json 与 data/*.npz
+    ├── validate_mpc.py   独立二维 MPC 跟踪、回轨和求解效率验收
     ├── plot_figures.py   生成图 1—图 8
     └── data/             三条参考轨迹 CSV 与六组工况时序 npz
 ```
@@ -88,3 +90,19 @@ data.ctrl[model.actuator("steer_act_left_front").id] = angles[0]
 
 注：`sim_2d.py` 中的引导器是曲率前馈 + 误差比例反馈的线性引导器，用于验证
 "轨迹处理 → 指令转换 → 轮速分配"这条链路，不是 MPC，也不代表 MPC 的跟踪性能。
+
+## 7. MPC 轨迹跟踪
+
+实现参考 Krawciw 等的 *Lunar Rover Cargo Transport: Mission Concept and Field Test* 第 V 节。MPC 在等效后轴中心使用独轮车模型，按示教轨迹弧长构造参考位姿，根据曲率调度参考速度，并用一阶偏航响应描述转向滞后。本项目每 0.1 s 求解一次，预测 30 步，每次只下发第一组 `(v, omega)`。
+
+求解器将沿参考轨迹逐步线性化的运动学模型写成二次规划，并用 NumPy 执行加速投影梯度迭代。代价包括纵向、横向和航向偏差，速度偏差，角速度及相邻指令变化。优化对前进速度、偏航角速度和曲率施加约束。阿克曼转换继续按实际执行周期限制车轮转速、转角及转角变化率。权重、预测时域和偏航时间常数都在 `config.yaml` 的 `mpc` 节中。
+
+`MPCController.compute(pose, path, progress, cruise_speed, previous_control, yaw_rate=...)` 接收地图系估计位姿、`ReferencePath`、匹配弧长、巡航速度上限、上一组指令和实测偏航角速度。结果包含 `v`、`omega`、状态、求解耗时和迭代次数。复驶在求解失败当周期发出停车指令，连续三次失败后结束本次复驶。已有的终点、碰撞和定位失效停车判据在控制循环中优先执行。
+
+在仓库根目录运行独立二维实验，`--plot` 需要项目依赖中的 Matplotlib。
+
+```bash
+python -m controllers.tests.validate_mpc --out outputs/mpc-validation --plot
+```
+
+输出包含直线、圆弧、S 形、左右各 0.5 m 横移、15° 航向偏差、联合偏差和行驶中扰动八个工况。每个工况保存轨迹、误差、控制指令、前轮转角、六轮转速及求解耗时，汇总写入 `summary.json`。每次运行使用新的输出目录。

@@ -117,7 +117,7 @@ class UnicycleKinematics:
     # ---------- 离散模型 ----------
     def step_euler(self, state: np.ndarray, control: np.ndarray,
                    dt: float) -> np.ndarray:
-        """一阶欧拉离散，与 MPC 预测模型严格一致。"""
+        """独轮车的基础一阶欧拉离散，使用给定的前进和偏航速度。"""
         x, y, psi = state
         v, omega = control
         return np.array([x + v * math.cos(psi) * dt,

@@ -14,6 +14,7 @@ import numpy as np
 
 from controllers.ackermann import AckermannConverter
 from controllers.kinematics import wrap_to_pi
+from controllers.mpc import MPCController
 from controllers.reference_path import PathTracker, ReferencePath
 from scripts.run_bypass import draw_baseline, draw_segment, track_sample
 from sensors.lidar import PlanarLidar
@@ -96,7 +97,8 @@ def perturb_start(model, data, shift_y: float, shift_yaw_deg: float) -> None:
 
 
 def run_replay(teach_dir: Path, shift_y: float, output_dir: Path, show_viewer: bool = False,
-               *, shift_yaw_deg: float = 0.0, unload: bool = False) -> dict:
+               *, shift_yaw_deg: float = 0.0, unload: bool = False,
+               controller: str = "mpc") -> dict:
     trajectory = teach_dir / "trajectory.csv"
     metadata = json.loads((teach_dir / "metadata.json").read_text(encoding="utf-8"))
     if metadata["scene_id"] != lunar_scene_id():
@@ -125,6 +127,16 @@ def run_replay(teach_dir: Path, shift_y: float, output_dir: Path, show_viewer: b
     tracker = PathTracker(path)
     truth_tracker = PathTracker(path)
     converter = AckermannConverter()
+    mpc = MPCController(converter.p) if controller == "mpc" else None
+    if mpc:
+        mpc_ticks = round(mpc.config.dt / CONTROL_DT)
+        if mpc_ticks < 1 or not math.isclose(mpc_ticks * CONTROL_DT, mpc.config.dt):
+            raise ValueError("定位周期必须整除 MPC 控制周期。")
+    elif controller != "feedback":
+        raise ValueError(f"未知控制器：{controller}")
+    mpc_records = []
+    mpc_failures = 0
+    held_control = (0.0, 0.0)
     control = data.site(suite.control_site)
     drives = [model.actuator(f"drive_{side}_{axle}").id
               for axle in ("front", "middle", "rear") for side in ("left", "right")]
@@ -219,9 +231,25 @@ def run_replay(teach_dir: Path, shift_y: float, output_dir: Path, show_viewer: b
             if brake_time is not None and now - brake_time >= 1.0 - 1e-8:
                 break
 
-            speed = 0.0 if brake_time is not None else min(0.8, max(0.12, remaining))
-            kappa = np.interp(tracking["s"], path.s, curvature)
-            omega = speed * (kappa - 1.6 * tracking["e_y"] - 2.5 * math.sin(tracking["e_psi"]))
+            if brake_time is not None:
+                speed, omega = 0.0, 0.0
+            elif mpc:
+                if tick % mpc_ticks == 0:
+                    result = mpc.compute(
+                        estimate.pose, path, tracking["s"], 0.8, held_control,
+                        yaw_rate=estimate.yaw_rate_rad_s,
+                    )
+                    held_control = (result.v, result.omega)
+                    mpc_records.append((now, result.status, result.solve_ms, result.iterations,
+                                        result.v, result.omega))
+                    mpc_failures = 0 if result.status == "solved" else mpc_failures + 1
+                    if mpc_failures >= 3:
+                        reason, brake_time = "mpc_failed", now
+                speed, omega = held_control
+            else:
+                speed = min(0.8, max(0.12, remaining))
+                kappa = np.interp(tracking["s"], path.s, curvature)
+                omega = speed * (kappa - 1.6 * tracking["e_y"] - 2.5 * math.sin(tracking["e_psi"]))
             command = converter.convert(speed, omega, dt=CONTROL_DT)
             if window and diagnostics is not None:
                 target_yaw = wrap_to_pi(tracking["psi_ref"] + visual_origin[2])
@@ -259,7 +287,7 @@ def run_replay(teach_dir: Path, shift_y: float, output_dir: Path, show_viewer: b
         success = (arrived and recovered_at is not None and position_error <= 0.20
                    and heading_error <= 5.0 and speed < 0.02)
         report = {
-            "success": success, "reason": reason, "shift_y_m": shift_y,
+            "success": success, "reason": reason, "controller": controller, "shift_y_m": shift_y,
             "shift_yaw_deg": shift_yaw_deg,
             "initial_estimated_pose": initial_estimate, "recovered_at_s": recovered_at,
             "stop_pose": actual.tolist(), "stop_position_error_m": position_error,
@@ -269,6 +297,18 @@ def run_replay(teach_dir: Path, shift_y: float, output_dir: Path, show_viewer: b
             "brake_time_s": brake_time,
             "rock_contact": collision, "cargo_locked": locked, "duration_s": data.time,
         }
+        if mpc:
+            solve_times = [row[2] for row in mpc_records]
+            report["mpc"] = {
+                "solves": len(mpc_records),
+                "failures": sum(row[1] != "solved" for row in mpc_records),
+                "median_solve_ms": float(np.median(solve_times)) if solve_times else None,
+                "max_solve_ms": max(solve_times, default=None),
+            }
+            with (output_dir / "mpc.csv").open("w", newline="", encoding="utf-8") as file:
+                writer = csv.writer(file, lineterminator="\n")
+                writer.writerow(("time_s", "status", "solve_ms", "iterations", "v_m_s", "omega_rad_s"))
+                writer.writerows(mpc_records)
         with (output_dir / "replay.csv").open("w", newline="", encoding="utf-8") as file:
             writer = csv.writer(file, lineterminator="\n")
             writer.writerow(LOG_COLUMNS)
@@ -296,6 +336,7 @@ def main() -> None:
     parser.add_argument("--shift-yaw-deg", type=float, default=0.0,
                         help="Initial heading offset in degrees, positive from +X toward +Y")
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--controller", choices=("mpc", "feedback"), default="mpc")
     parser.add_argument("--viewer", action="store_true")
     parser.add_argument("--unload", action="store_true", help="Unload the cargo and drive clear after parking")
     args = parser.parse_args()
@@ -305,7 +346,7 @@ def main() -> None:
     if output.exists():
         parser.error(f"复驶输出目录已存在：{output}")
     report = run_replay(args.teach_dir, args.shift_y, output, args.viewer,
-                        shift_yaw_deg=args.shift_yaw_deg, unload=args.unload)
+                        shift_yaw_deg=args.shift_yaw_deg, unload=args.unload, controller=args.controller)
     raise SystemExit(0 if report["success"] else 1)
 
 

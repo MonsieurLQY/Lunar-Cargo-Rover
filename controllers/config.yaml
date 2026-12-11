@@ -28,6 +28,22 @@ reference_driver:
   k_y: 1.2                  # 横向误差反馈增益
   k_psi: 1.6                # 航向误差反馈增益
 
+mpc:
+  dt: 0.10
+  horizon: 30
+  max_iterations: 180
+  tolerance: 0.01
+  longitudinal_weight: 8.0
+  lateral_weight: 46.0
+  heading_weight: 30.0
+  speed_weight: 3.0
+  yaw_rate_weight: 0.8
+  speed_change_weight: 2.0
+  yaw_rate_change_weight: 8.0
+  terminal_weight: 3.0
+  lateral_acceleration: 0.30  # 参考速度调度使用，m/s²
+  yaw_time_constant: 0.70     # 一阶偏航响应时间常数，s
+
 paths:
   straight: {length: 20.0, ds: 0.05}
   circular: {radius: 4.0, sweep_deg: 180.0, ds: 0.05}

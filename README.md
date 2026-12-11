@@ -41,6 +41,8 @@ python -m scripts.run_replay --teach-dir outputs/lunar_teach_all_rocks_upright -
 
 联合扰动可用 `--shift-y 0.50 --shift-yaw-deg 15`，让车横移 0.50 m，车头从 +X 朝 +Y 转 15°。首帧常规配准失配时，定位器从名义航向两侧尝试初值。
 
+复驶默认使用 MPC，每 0.1 s 根据传感器位姿和偏航角速度重新求解。需要对照原控制器时加 `--controller feedback`。MPC 输出目录还包含 `mpc.csv`，记录求解状态、耗时和指令。模型、约束和二维实验命令见 [控制模块说明](controllers/README.md#7-mpc-轨迹跟踪)。
+
 查看器在起步前停留 4 秒。左下角显示 LiDAR 校正量、车头航向、路线切线方向和指令偏航角速度。起步阶段采用近景，随后拉远到绕行全景。
 
 去掉 `--viewer` 可无界面验收。每次运行用新目录保存 `replay.csv` 和 `summary.json`，可比较真实与估计位姿、回轨时间、停车误差及雷达接受状态。示教与复驶的导航指令都由估计位姿生成。仿真真值用于注入扰动、验收误差和绘制实跑轨迹。
